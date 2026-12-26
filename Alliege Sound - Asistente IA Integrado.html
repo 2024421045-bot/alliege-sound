@@ -1,0 +1,2031 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0e1a">
+  <title>Alliege Sound | Instrumentos musicales y audio profesional en Huancavelica</title>
+  <meta name="description" content="Alliege Sound: tienda de instrumentos musicales y equipos de audio profesional en Huancavelica, Perú. Av. Universitaria S/N Paturpampa Lote 2. Envíos a las 7 provincias.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Paleta azul elegante */
+      --bg: #0a0e1a;
+      --panel: #111827;
+      --panel-2: #1a2235;
+      --line: #1e2a45;
+      --line-hover: #3b5a8a;
+      --gold: #3b82f6;        /* azul principal */
+      --gold-2: #93c5fd;      /* azul claro */
+      --text: #f0f4ff;
+      --muted: #94a3b8;
+      --err: #f87171;
+      --ok: #34d399;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 96px;
+      background-color: var(--bg);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse at 50% -18%, rgba(59,130,246,.12), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      padding-bottom: env(safe-area-inset-bottom);
+      letter-spacing: .005em;
+    }
+
+    h1, h2, h3, .brand { font-family: 'Syne', sans-serif; letter-spacing: -.035em; }
+    .gold { color: var(--gold-2); }
+    .gold-2 { color: var(--gold-2); }
+    .muted { color: var(--muted); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #2563eb 0%, #3b82f6 48%, #93c5fd 100%);
+      color: #0a0e1a;
+      font-weight: 800;
+      border: 1px solid rgba(147,197,253,.48);
+      box-shadow: 0 8px 26px -12px rgba(59,130,246,.58);
+      transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+      border-radius: 999px;
+    }
+    .btn-gold:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 30px -10px rgba(59,130,246,.5);
+    }
+    .btn-gold:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+
+    .btn-line {
+      background: #111827;
+      border: 1px solid #1e2a45;
+      color: var(--text);
+      font-weight: 700;
+      border-radius: 999px;
+      transition: border-color .2s ease, background .2s ease, color .2s ease;
+    }
+    .btn-line:hover:not(:disabled) {
+      border-color: #3b82f6;
+      background: rgba(59,130,246,.09);
+      color: var(--gold-2);
+    }
+    .btn-line:disabled { opacity: .45; cursor: not-allowed; }
+
+    .hero-bg {
+      background:
+        radial-gradient(circle at 82% 35%, rgba(59,130,246,.12), transparent 38%),
+        linear-gradient(180deg, #0f1424 0%, var(--bg) 100%);
+    }
+
+    .card {
+      background: #111827;
+      border: 1px solid rgba(59,130,246,.16);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 14px 40px rgba(0,0,0,.22);
+      transition: transform .28s cubic-bezier(.22,1,.36,1), border-color .28s ease, box-shadow .28s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(59,130,246,.5);
+      box-shadow: 0 18px 48px rgba(0,0,0,.38), 0 0 0 1px rgba(59,130,246,.08);
+    }
+    .thumb {
+      aspect-ratio: 4 / 3;
+      background: #f7f9fc;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 18px;
+      display: block;
+      background: #f7f9fc;
+      transition: transform .55s cubic-bezier(.22,1,.36,1);
+    }
+    .card:hover .thumb img { transform: scale(1.045); }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .chip {
+      border: 1px solid #1e2a45;
+      background: #111827;
+      color: var(--muted);
+      padding: .55rem 1.15rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: .875rem;
+      white-space: nowrap;
+      transition: all .2s ease;
+    }
+    .chip:hover { color: var(--text); border-color: #3b82f6; }
+    .chip.active {
+      background: #2563eb;
+      border-color: #3b82f6;
+      color: #fff;
+      box-shadow: 0 6px 18px -6px rgba(59,130,246,.55);
+    }
+
+    .inp {
+      width: 100%;
+      background: #1a2235;
+      border: 1px solid #1e2a45;
+      border-radius: 10px;
+      padding: .75rem .95rem;
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.4;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    .inp::placeholder { color: #64748b; }
+    .inp:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59,130,246,.16);
+    }
+    .inp.bad { border-color: var(--err); box-shadow: 0 0 0 3px rgba(248,113,113,.14); }
+    .lbl { display: block; font-size: .8rem; font-weight: 700; margin-bottom: .35rem; color: #cbd5e1; }
+    .err { color: var(--err); font-size: .75rem; margin-top: .25rem; min-height: 1rem; font-weight: 600; }
+
+    .opt {
+      border: 1px solid #1e2a45;
+      background: #111827;
+      border-radius: 12px;
+      padding: .85rem 1rem;
+      cursor: pointer;
+      display: flex;
+      gap: .75rem;
+      align-items: center;
+      transition: border-color .2s ease, background .2s ease;
+    }
+    .opt:hover { border-color: #3b5a8a; }
+    .opt:has(input:checked) {
+      border-color: #3b82f6;
+      background: rgba(59,130,246,.09);
+    }
+    input[type=radio] { accent-color: #3b82f6; width: 1.05rem; height: 1.05rem; }
+
+    #drawer { transform: translateX(100%); transition: transform .32s cubic-bezier(.22,1,.36,1); }
+    #drawer.open { transform: translateX(0); }
+    #mobileNav { transform: translateX(-100%); transition: transform .3s cubic-bezier(.22,1,.36,1); }
+    #mobileNav.open { transform: translateX(0); }
+    .ovl { opacity: 0; pointer-events: none; transition: opacity .28s ease; }
+    .ovl.open { opacity: 1; pointer-events: auto; }
+
+    @keyframes bump { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.28); } }
+    .bump { animation: bump .35s ease; }
+
+    .toast {
+      position: fixed; left: 50%;
+      bottom: calc(22px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(20px);
+      background: #2563eb;
+      color: #fff; font-weight: 800; font-size: .9rem;
+      padding: .75rem 1.25rem; border-radius: 12px;
+      border: 1px solid rgba(147,197,253,.35);
+      box-shadow: 0 14px 30px -10px rgba(0,0,0,.8);
+      opacity: 0; pointer-events: none;
+      transition: all .28s cubic-bezier(.22,1,.36,1);
+      z-index: 95; white-space: nowrap;
+      max-width: calc(100vw - 32px); overflow: hidden; text-overflow: ellipsis;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .wa-fab {
+      position: fixed; right: 18px;
+      bottom: calc(18px + env(safe-area-inset-bottom));
+      z-index: 45;
+      background: #20c56b;
+      color: #07351c;
+      box-shadow: 0 8px 22px rgba(32,197,107,.25);
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+    .wa-fab:hover {
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 14px 32px -6px rgba(32,197,107,.85);
+    }
+
+    /* Botón flotante y panel del Asistente IA (Alliege AI) */
+    .ai-fab {
+      position: fixed; left: 18px;
+      bottom: calc(18px + env(safe-area-inset-bottom));
+      z-index: 45;
+      background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 55%, #93c5fd 100%);
+      color: #0a0e1a;
+      border: 1px solid rgba(147,197,253,.6);
+      box-shadow: 0 10px 26px -6px rgba(59,130,246,.55);
+      transition: transform .22s ease, box-shadow .22s ease;
+      animation: aiPulse 3.2s ease-in-out infinite;
+    }
+    .ai-fab:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 14px 34px -6px rgba(59,130,246,.85);
+    }
+    @keyframes aiPulse {
+      0%, 100% { box-shadow: 0 10px 26px -6px rgba(59,130,246,.5), 0 0 0 0 rgba(59,130,246,.35); }
+      50% { box-shadow: 0 10px 28px -4px rgba(59,130,246,.75), 0 0 0 9px rgba(59,130,246,0); }
+    }
+    #aiPanel {
+      position: fixed;
+      left: 16px;
+      bottom: calc(84px + env(safe-area-inset-bottom));
+      width: min(400px, calc(100vw - 32px));
+      height: min(560px, calc(100vh - 120px));
+      z-index: 52;
+      background: #111827;
+      border: 1px solid rgba(59,130,246,.4);
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(0,0,0,.65), 0 0 0 1px rgba(147,197,253,.08);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateY(18px) scale(.96);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform .26s cubic-bezier(.22,1,.36,1), opacity .22s ease;
+    }
+    #aiPanel.open {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .ai-msg-bot {
+      background: #1a2235;
+      border: 1px solid #1e2a45;
+      color: #f0f4ff;
+      border-radius: 4px 16px 16px 16px;
+    }
+    .ai-msg-user {
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      color: #fff;
+      border-radius: 16px 4px 16px 16px;
+    }
+    .ai-chip {
+      border: 1px solid rgba(59,130,246,.38);
+      background: rgba(59,130,246,.1);
+      color: #bfdbfe;
+      border-radius: 999px;
+      padding: .42rem .78rem;
+      font-size: .75rem;
+      font-weight: 700;
+      transition: all .18s ease;
+      text-align: left;
+    }
+    .ai-chip:hover {
+      background: #2563eb;
+      color: #fff;
+      border-color: #60a5fa;
+    }
+    .ai-dot {
+      width: 6px; height: 6px; border-radius: 999px; background: #93c5fd;
+      display: inline-block; animation: aiBounce 1.2s infinite ease-in-out;
+    }
+    .ai-dot:nth-child(2) { animation-delay: .18s; }
+    .ai-dot:nth-child(3) { animation-delay: .36s; }
+    @keyframes aiBounce {
+      0%, 80%, 100% { transform: translateY(0); opacity: .45; }
+      40% { transform: translateY(-4px); opacity: 1; }
+    }
+
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid #93c5fd; outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+    }
+
+    /* Ajustes azul elegante */
+    header { background: rgba(10,14,26,.88) !important; border-color: #1e2a45 !important; }
+    .alliege-topbar { background: #1e3a5f !important; color: #e0f2fe !important; }
+    .alliege-topbar a { color: #e0f2fe; }
+    #heroShowcase {
+      border: 1px solid #1e2a45 !important;
+      background: #111827 !important;
+      box-shadow: 0 22px 60px rgba(0,0,0,.35);
+    }
+    #heroShowcase img {
+      object-fit: contain !important;
+      padding: 22px;
+      background: #f7f9fc;
+    }
+    #heroShowcase .bg-gradient-to-t {
+      background: linear-gradient(0deg, rgba(10,14,26,.9), transparent 76%) !important;
+    }
+    .thumb .backdrop-blur-md {
+      background: rgba(17,24,39,.92) !important;
+      color: #93c5fd !important;
+      border-color: #1e2a45 !important;
+    }
+    .thumb .absolute.top-3.left-3 span {
+      background: #2563eb !important;
+      color: #fff !important;
+      border: 0 !important;
+    }
+    #nosotros, #catalogo, #compra, #sugerencias, footer { scroll-margin-top: 100px; }
+    #compra { background: #0f1424 !important; border-color: #1e2a45 !important; }
+    #compra .rounded-2xl { background: #111827 !important; border-color: #1e2a45 !important; }
+    #qvDialog, #ovCo > div > div { background: #111827 !important; }
+    #qvMedia img { object-fit: contain; background: #f7f9fc; padding: 16px; }
+    #qvThumbs img { object-fit: contain; background: #f7f9fc; padding: 5px; }
+    .alliege-photo-note { color: #64748b; font-size: 11px; line-height: 1.5; }
+    .info-card {
+      background: #111827;
+      border: 1px solid #1e2a45;
+      border-radius: 18px;
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+    .info-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(59,130,246,.45);
+      box-shadow: 0 16px 36px -16px rgba(59,130,246,.32);
+    }
+    .tab-btn {
+      flex: 1;
+      padding: .7rem .9rem;
+      font-weight: 700;
+      font-size: .875rem;
+      border-radius: 10px;
+      color: #94a3b8;
+      transition: all .2s ease;
+    }
+    .tab-btn.active {
+      background: #2563eb;
+      color: #fff;
+      box-shadow: 0 6px 16px -6px rgba(59,130,246,.55);
+    }
+    ::selection { background: rgba(59,130,246,.35); color: #fff; }
+  </style>
+</head>
+<body class="selection:bg-[#3b82f6] selection:text-white">
+
+  <!-- Barra superior de anuncios -->
+  <div class="alliege-topbar text-center text-xs sm:text-sm py-2 px-4 font-semibold tracking-wide">
+    Envíos seguros a las 7 provincias de Huancavelica · Av. Universitaria S/N Paturpampa Lote 2 · <a href="https://wa.me/51953492076" target="_blank" rel="noopener" class="underline decoration-[#e0f2fe]/40 hover:decoration-[#e0f2fe]">WhatsApp 953 492 076</a>
+  </div>
+
+  <!-- Header sticky -->
+  <header class="sticky top-0 z-40 backdrop-blur-md border-b" style="background:rgba(10,14,26,0.88);border-color:#1e2a45">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="menuBtn" type="button" class="lg:hidden p-2 -ml-2 rounded-xl hover:bg-white/10 transition" aria-label="Abrir menú de navegación">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        </button>
+        <a href="#inicio" class="flex items-center gap-2.5 group" aria-label="Alliege Sound, inicio">
+          <div class="w-9 h-9 rounded-xl flex items-center justify-center shadow-lg transition-transform group-hover:scale-105" style="background:linear-gradient(135deg,#2563eb,#93c5fd)">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0a0e1a" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+              <path d="M3 12v0M7 8v8M11 4v16M15 9v6M19 6v12M22 10v4"/>
+            </svg>
+          </div>
+          <div class="leading-none">
+            <span class="brand text-lg sm:text-xl font-extrabold tracking-tight block">Alliege <span class="gold">Sound</span></span>
+            <span class="hidden sm:block text-[10px] uppercase tracking-[0.18em] muted font-semibold mt-0.5">Huancavelica · Audio Pro</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="hidden lg:flex items-center gap-6 text-sm font-semibold text-[#cbd5e1]">
+        <a href="#inicio" class="hover:text-[#93c5fd] transition">Inicio</a>
+        <a href="#nosotros" class="hover:text-[#93c5fd] transition">Nosotros</a>
+        <a href="#catalogo" data-f="Guitarras" class="hover:text-[#93c5fd] transition">Guitarras</a>
+        <a href="#catalogo" data-f="Ukeleles" class="hover:text-[#93c5fd] transition">Ukeleles</a>
+        <a href="#catalogo" data-f="Charangos" class="hover:text-[#93c5fd] transition">Charangos</a>
+        <a href="#catalogo" data-f="Audio y Micrófonos" class="hover:text-[#93c5fd] transition">Audio Pro</a>
+        <a href="#sugerencias" class="hover:text-[#93c5fd] transition">Sugerencias</a>
+        <a href="#contacto" class="hover:text-[#93c5fd] transition">Contacto</a>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <a href="#catalogo" id="headerSearchBtn" class="p-2.5 rounded-xl hover:bg-white/10 transition text-[#cbd5e1]" aria-label="Buscar en el catálogo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </a>
+        <!-- Acceso rápido Asistente IA -->
+        <button id="headerAiBtn" type="button" class="hidden md:flex items-center gap-1.5 px-3 py-2 rounded-xl border text-sm font-bold transition hover:border-[#60a5fa]" style="background:rgba(59,130,246,0.14);border-color:rgba(59,130,246,0.4);color:#93c5fd" aria-label="Abrir Asistente IA">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg>
+          <span>Asistente IA</span>
+        </button>
+        <!-- Botón Cuenta / Ingresar -->
+        <button id="accountBtn" type="button" class="flex items-center gap-2 px-3 py-2 rounded-xl border transition hover:border-[#3b82f6]" style="background:rgba(255,255,255,0.03);border-color:#1e2a45" aria-label="Mi cuenta o iniciar sesión">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <span id="accountLabel" class="hidden sm:inline text-sm font-bold max-w-[110px] truncate">Ingresar</span>
+        </button>
+        <button id="cartBtn" type="button" class="relative flex items-center gap-2 px-3 py-2 rounded-xl border transition hover:border-[#3b82f6]" style="background:rgba(255,255,255,0.03);border-color:#1e2a45" aria-label="Abrir carrito de compras">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+          <span class="hidden sm:inline text-sm font-bold">Carrito</span>
+          <span id="cartCount" class="min-w-[22px] h-[22px] px-1.5 rounded-full text-xs font-extrabold flex items-center justify-center" style="background:linear-gradient(135deg,#2563eb,#93c5fd);color:#0a0e1a">0</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Drawer Menú Móvil -->
+  <div id="ovMenu" class="ovl fixed inset-0 z-50 bg-black/75 backdrop-blur-sm lg:hidden"></div>
+  <aside id="mobileNav" class="fixed top-0 left-0 bottom-0 z-50 w-[82%] max-w-xs flex flex-col border-r lg:hidden" style="background:#111827;border-color:#1e2a45" aria-label="Menú móvil">
+    <div class="flex items-center justify-between p-5 border-b" style="border-color:#1e2a45">
+      <span class="brand text-xl font-extrabold">Alliege <span class="gold">Sound</span></span>
+      <button id="closeMenu" type="button" class="p-2 rounded-xl hover:bg-white/10" aria-label="Cerrar menú">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <nav class="flex-1 p-5 space-y-1 text-base font-semibold overflow-y-auto">
+      <a href="#inicio" class="mob-link flex items-center justify-between py-3 px-3 rounded-xl hover:bg-white/5">Inicio <span class="muted">→</span></a>
+      <a href="#nosotros" class="mob-link flex items-center justify-between py-3 px-3 rounded-xl hover:bg-white/5">Sobre nosotros <span class="muted">→</span></a>
+      <a href="#catalogo" data-f="Todos" class="mob-link flex items-center justify-between py-3 px-3 rounded-xl hover:bg-white/5">Todo el catálogo (42) <span class="muted">→</span></a>
+      <a href="#catalogo" data-f="Guitarras" class="mob-link flex items-center justify-between py-3 px-3 rounded-xl hover:bg-white/5">Guitarras (12) <span class="muted">→</span></a>
+      <a href="#catalogo" data-f="Ukeleles" class="mob-link flex items-center justify-between py-3 px-3 rounded-xl hover:bg-white/5">Ukeleles (5) <span class="muted">→</span></a>
+      <a href="#catalogo" data-f="Charangos" class="mob-link flex items-center justify-between py-3 px-3 rounded-xl hover:bg-white/5">Charangos (5) <span class="muted">→</span></a>
+      <a href="#catalogo" data-f="Cuerdas" class="mob-link flex items-center justify-between py-3 px-3 rounded-xl hover:bg-white/5">Cuerdas (15) <span class="muted">→</span></a>
+      <a href="#catalogo" data-f="Audio y Micrófonos" class="mob-link flex items-center justify-between py-3 px-3 rounded-xl hover:bg-white/5">Audio y Micrófonos (5) <span class="muted">→</span></a>
+      <a href="#compra" class="mob-link flex items-center justify-between py-3 px-3 rounded-xl hover:bg-white/5">Cómo comprar <span class="muted">→</span></a>
+      <a href="#sugerencias" class="mob-link flex items-center justify-between py-3 px-3 rounded-xl hover:bg-white/5">Sugerencias y dudas <span class="muted">→</span></a>
+      <a href="#contacto" class="mob-link flex items-center justify-between py-3 px-3 rounded-xl hover:bg-white/5">Contacto y ubicación <span class="muted">→</span></a>
+    </nav>
+    <div class="p-5 border-t space-y-2.5" style="border-color:#1e2a45;padding-bottom:calc(20px + env(safe-area-inset-bottom))">
+      <button id="mobAiBtn" type="button" class="w-full py-3 rounded-xl flex items-center justify-center gap-2 text-sm font-bold border transition hover:border-[#60a5fa]" style="background:rgba(59,130,246,0.14);border-color:rgba(59,130,246,0.4);color:#93c5fd">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg>
+        <span>Asistente IA (Alliege AI)</span>
+      </button>
+      <button id="mobAccountBtn" type="button" class="btn-line w-full py-3 rounded-xl flex items-center justify-center gap-2 text-sm">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <span id="mobAccountLabel">Mi cuenta / Ingresar</span>
+      </button>
+      <a href="https://wa.me/51953492076" target="_blank" rel="noopener" class="btn-gold w-full py-3.5 rounded-xl flex items-center justify-center gap-2 text-sm">
+        Asesoría por WhatsApp
+      </a>
+      <p class="text-xs text-center muted">Av. Universitaria S/N Paturpampa Lote 2, Huancavelica, Perú</p>
+    </div>
+  </aside>
+
+  <main>
+    <!-- HERO -->
+    <section id="inicio" class="hero-bg relative border-b overflow-hidden" style="border-color:#1e2a45">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-14 pb-16 sm:pt-20 sm:pb-24 grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7">
+          <div class="flex flex-wrap items-center gap-2.5 mb-6">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border" style="background:rgba(59,130,246,0.12);border-color:rgba(59,130,246,0.4);color:#93c5fd">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#93c5fd]"></span>
+              Instrumentos y audio profesional
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border text-[#cbd5e1]" style="background:rgba(255,255,255,0.06);border-color:rgba(147,197,253,0.14)">
+              Garantía de fábrica
+            </span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold leading-[1.04] tracking-tight">
+            Tu música empieza <span class="gold">aquí.</span>
+          </h1>
+          <p class="mt-5 text-base sm:text-lg leading-relaxed max-w-2xl" style="color:#cbd5e1">
+            Guitarras acústicas, clásicas y eléctricas, ukeleles, charangos artesanales, 15 tipos de cuerdas y equipos de audio profesional. Encuéntranos en <strong class="text-[#93c5fd]">Av. Universitaria S/N Paturpampa Lote 2</strong> o pide con envío a tu provincia.
+          </p>
+
+          <div class="mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4">
+            <a href="#catalogo" class="btn-gold px-7 py-4 rounded-xl text-center text-sm sm:text-base flex items-center justify-center gap-2">
+              Explorar catálogo
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+            <a href="https://wa.me/51953492076?text=Hola%20Alliege%20Sound%2C%20necesito%20asesor%C3%ADa%20para%20elegir%20un%20instrumento." target="_blank" rel="noopener" class="btn-line px-7 py-4 rounded-xl text-center text-sm sm:text-base flex items-center justify-center gap-2">
+              Asesoría por WhatsApp
+            </a>
+          </div>
+
+          <div class="mt-10 pt-8 border-t grid grid-cols-2 sm:grid-cols-4 gap-5 max-w-2xl" style="border-color:rgba(147,197,253,0.1)">
+            <div><p class="brand text-2xl sm:text-3xl font-extrabold gold">12</p><p class="text-xs muted mt-0.5">Guitarras</p></div>
+            <div><p class="brand text-2xl sm:text-3xl font-extrabold gold">10</p><p class="text-xs muted mt-0.5">Ukeleles y Charangos</p></div>
+            <div><p class="brand text-2xl sm:text-3xl font-extrabold gold">15</p><p class="text-xs muted mt-0.5">Tipos de Cuerdas</p></div>
+            <div><p class="brand text-2xl sm:text-3xl font-extrabold gold">5</p><p class="text-xs muted mt-0.5">Audio y Micrófonos</p></div>
+          </div>
+        </div>
+
+        <!-- Vitrina visual hero -->
+        <div class="lg:col-span-5 hidden sm:block">
+          <div id="heroShowcase" class="rounded-3xl border overflow-hidden shadow-2xl" style="border-color:rgba(59,130,246,0.3);background:#111827"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFICIOS -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 -mt-6 relative z-10">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="p-5 rounded-2xl border backdrop-blur-md flex items-start gap-4" style="background:rgba(17,24,39,0.94);border-color:#1e2a45">
+          <div class="w-11 h-11 rounded-xl shrink-0 flex items-center justify-center" style="background:rgba(59,130,246,0.12);color:#93c5fd">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <div><h3 class="font-bold text-sm">Envío regional</h3><p class="text-xs muted mt-0.5">Lircay, Acobamba, Tayacaja y las 7 provincias.</p></div>
+        </div>
+        <div class="p-5 rounded-2xl border backdrop-blur-md flex items-start gap-4" style="background:rgba(17,24,39,0.94);border-color:#1e2a45">
+          <div class="w-11 h-11 rounded-xl shrink-0 flex items-center justify-center" style="background:rgba(59,130,246,0.12);color:#93c5fd">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <div><h3 class="font-bold text-sm">Garantía de fábrica</h3><p class="text-xs muted mt-0.5">Equipos nuevos, sellados y con comprobante.</p></div>
+        </div>
+        <div class="p-5 rounded-2xl border backdrop-blur-md flex items-start gap-4" style="background:rgba(17,24,39,0.94);border-color:#1e2a45">
+          <div class="w-11 h-11 rounded-xl shrink-0 flex items-center justify-center" style="background:rgba(59,130,246,0.12);color:#93c5fd">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+          </div>
+          <div><h3 class="font-bold text-sm">Asesoría técnica</h3><p class="text-xs muted mt-0.5">Te ayudamos a elegir según tu escenario.</p></div>
+        </div>
+        <div class="p-5 rounded-2xl border backdrop-blur-md flex items-start gap-4" style="background:rgba(17,24,39,0.94);border-color:#1e2a45">
+          <div class="w-11 h-11 rounded-xl shrink-0 flex items-center justify-center" style="background:rgba(59,130,246,0.12);color:#93c5fd">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          </div>
+          <div><h3 class="font-bold text-sm">Pago flexible</h3><p class="text-xs muted mt-0.5">Yape, Plin, transferencia BCP/Interbank o tarjeta.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE NOSOTROS (Misión, Visión y Valores) -->
+    <section id="nosotros" class="max-w-7xl mx-auto px-4 sm:px-6 pt-16 sm:pt-24 pb-4">
+      <div class="max-w-3xl">
+        <span class="text-xs font-extrabold uppercase tracking-[0.2em] gold">Sobre Nosotros</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold mt-2">Pasión por el sonido desde Huancavelica</h2>
+        <p class="mt-4 text-sm sm:text-base leading-relaxed" style="color:#cbd5e1">
+          En <strong class="text-[#93c5fd]">Alliege Sound</strong> somos una tienda especializada en instrumentos musicales y equipos de audio profesional en Huancavelica. Nacimos para acercar productos originales, confiables y bien calibrados a músicos, estudiantes, iglesias, bandas y productores locales, acompañándolos con asesoría honesta antes y después de cada compra.
+        </p>
+      </div>
+
+      <div class="grid gap-5 mt-10 md:grid-cols-3">
+        <!-- Misión -->
+        <article class="info-card p-6 sm:p-7 flex flex-col">
+          <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-4" style="background:rgba(59,130,246,0.14);color:#93c5fd">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          </div>
+          <h3 class="text-xl font-extrabold">Misión</h3>
+          <p class="mt-3 text-sm muted leading-relaxed">
+            Impulsar el talento musical y la calidad de audio en Huancavelica y la región, ofreciendo instrumentos y equipos originales con garantía, precios justos y asesoría cercana para cada etapa artística.
+          </p>
+        </article>
+
+        <!-- Visión -->
+        <article class="info-card p-6 sm:p-7 flex flex-col">
+          <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-4" style="background:rgba(59,130,246,0.14);color:#93c5fd">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <h3 class="text-xl font-extrabold">Visión</h3>
+          <p class="mt-3 text-sm muted leading-relaxed">
+            Consolidarnos como la tienda referente en instrumentos musicales y audio profesional de todo el departamento de Huancavelica, reconocidos por nuestra confianza, innovación y atención personalizada.
+          </p>
+        </article>
+
+        <!-- Valores -->
+        <article class="info-card p-6 sm:p-7 flex flex-col">
+          <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-4" style="background:rgba(59,130,246,0.14);color:#93c5fd">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <h3 class="text-xl font-extrabold">Valores</h3>
+          <ul class="mt-3 space-y-2.5 text-sm muted">
+            <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#3b82f6] mt-2 shrink-0"></span><span><strong class="text-[#f0f4ff]">Calidad garantizada:</strong> productos nuevos y verificados.</span></li>
+            <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#3b82f6] mt-2 shrink-0"></span><span><strong class="text-[#f0f4ff]">Asesoría cercana:</strong> te guiamos según tu necesidad.</span></li>
+            <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#3b82f6] mt-2 shrink-0"></span><span><strong class="text-[#f0f4ff]">Pasión por la música:</strong> apoyamos la escena local.</span></li>
+            <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#3b82f6] mt-2 shrink-0"></span><span><strong class="text-[#f0f4ff]">Envíos seguros:</strong> cobertura en las 7 provincias.</span></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO -->
+    <section id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-[0.2em] gold">Fotografías reales de instrumentos</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold mt-2">Catálogo</h2>
+          <p class="mt-2 muted text-sm sm:text-base">Toca cualquier producto para ver sus fotografías reales de referencia para cada categoría.</p>
+        </div>
+        <p id="resultCount" class="text-xs sm:text-sm font-semibold muted"></p>
+      </div>
+
+      <div class="mt-8 flex flex-col lg:flex-row gap-4 lg:items-center lg:justify-between p-3 sm:p-4 rounded-2xl border" style="background:#111827;border-color:#1e2a45">
+        <div id="filters" class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
+        <div class="flex flex-col sm:flex-row gap-2.5 shrink-0">
+          <div class="relative flex-1 sm:w-64">
+            <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 muted pointer-events-none" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="search" type="search" placeholder="Buscar guitarra, charango, Shure..." class="inp pl-10" aria-label="Buscar producto">
+          </div>
+          <select id="sort" class="inp sm:w-44 cursor-pointer" aria-label="Ordenar productos">
+            <option value="">Ordenar: Destacados</option>
+            <option value="asc">Menor precio</option>
+            <option value="desc">Mayor precio</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="grid" class="grid gap-5 sm:gap-6 mt-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"></div>
+      <p class="alliege-photo-note mt-5">Fotografías de referencia: Yamaha, Alto Music, Casa Musical Strauss y Guitar Paradise. Las imágenes ilustran cada categoría y no garantizan el acabado exacto del producto publicado.</p>
+    </section>
+
+    <!-- CÓMO COMPRAR -->
+    <section id="compra" class="border-y" style="background:#0f1424;border-color:#1e2a45">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+        <div class="max-w-2xl">
+          <span class="text-xs font-extrabold uppercase tracking-[0.2em] gold">Proceso simple y seguro</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold mt-2">Compra en cuatro pasos</h2>
+        </div>
+        <div class="grid gap-5 mt-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="p-6 rounded-2xl border" style="background:#0a0e1a;border-color:#1e2a45">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center font-extrabold brand text-lg" style="background:rgba(59,130,246,0.14);color:#93c5fd">01</div>
+            <h3 class="font-bold text-lg mt-4">Elige tus equipos</h3>
+            <p class="text-sm mt-2 muted">Explora los productos, revisa sus detalles y agrégalos al carrito.</p>
+          </div>
+          <div class="p-6 rounded-2xl border" style="background:#0a0e1a;border-color:#1e2a45">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center font-extrabold brand text-lg" style="background:rgba(59,130,246,0.14);color:#93c5fd">02</div>
+            <h3 class="font-bold text-lg mt-4">Completa tus datos</h3>
+            <p class="text-sm mt-2 muted">Elige recojo en Av. Universitaria S/N Paturpampa Lote 2 o envío a tu provincia.</p>
+          </div>
+          <div class="p-6 rounded-2xl border" style="background:#0a0e1a;border-color:#1e2a45">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center font-extrabold brand text-lg" style="background:rgba(59,130,246,0.14);color:#93c5fd">03</div>
+            <h3 class="font-bold text-lg mt-4">Confirmamos stock</h3>
+            <p class="text-sm mt-2 muted">Un asesor técnico valida disponibilidad y pago por WhatsApp.</p>
+          </div>
+          <div class="p-6 rounded-2xl border" style="background:#0a0e1a;border-color:#1e2a45">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center font-extrabold brand text-lg" style="background:rgba(59,130,246,0.14);color:#93c5fd">04</div>
+            <h3 class="font-bold text-lg mt-4">Recibe y toca</h3>
+            <p class="text-sm mt-2 muted">Recoge en tienda o recíbelo seguro por agencia en tu ciudad.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUGERENCIAS, PREGUNTAS, DUDAS O QUEJAS -->
+    <section id="sugerencias" class="border-b" style="background:#0a0e1a;border-color:#1e2a45">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-5">
+            <span class="text-xs font-extrabold uppercase tracking-[0.2em] gold">Te escuchamos para mejorar</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Sugerencias, preguntas o quejas</h2>
+            <p class="mt-4 text-sm sm:text-base muted leading-relaxed">
+              Tu opinión nos ayuda a brindar una mejor atención en Huancavelica. Escríbenos tus dudas sobre instrumentos, sugerencias de productos, felicitaciones o cualquier reclamo.
+            </p>
+            <div class="mt-6 space-y-3">
+              <div class="flex items-center gap-3 text-sm text-[#cbd5e1]">
+                <span class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style="background:rgba(59,130,246,0.14);color:#93c5fd">✓</span>
+                <span>Registro inmediato con número de ticket</span>
+              </div>
+              <div class="flex items-center gap-3 text-sm text-[#cbd5e1]">
+                <span class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style="background:rgba(59,130,246,0.14);color:#93c5fd">✓</span>
+                <span>Opción de envío directo a WhatsApp para respuesta rápida</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="p-6 sm:p-8 rounded-2xl border" style="background:#111827;border-color:#1e2a45">
+              <form id="fbForm" novalidate class="space-y-4">
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="lbl" for="fbType">Tipo de mensaje</label>
+                    <select id="fbType" class="inp cursor-pointer">
+                      <option value="Sugerencia">Sugerencia</option>
+                      <option value="Pregunta / Duda">Pregunta / Dudas</option>
+                      <option value="Queja o reclamo">Queja o reclamo</option>
+                      <option value="Felicitación">Felicitación</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="lbl" for="fbName">Tu nombre</label>
+                    <input id="fbName" class="inp" placeholder="Ej. María Quispe" autocomplete="name">
+                    <p class="err"></p>
+                  </div>
+                </div>
+                <div>
+                  <label class="lbl" for="fbContact">Correo o WhatsApp <span class="muted font-normal">(opcional, recomendado para responderte)</span></label>
+                  <input id="fbContact" class="inp" placeholder="correo@ejemplo.com o 9XX XXX XXX">
+                </div>
+                <div>
+                  <label class="lbl" for="fbMsg">Mensaje</label>
+                  <textarea id="fbMsg" class="inp min-h-[115px] resize-y" placeholder="Cuéntanos tu sugerencia, consulta, duda o reclamo..."></textarea>
+                  <p class="err"></p>
+                </div>
+                <button type="submit" class="btn-gold w-full sm:w-auto px-8 py-3.5 text-sm sm:text-base">
+                  Enviar comentario
+                </button>
+              </form>
+
+              <div id="fbDone" class="hidden text-center py-6 space-y-4">
+                <div class="w-14 h-14 rounded-full mx-auto flex items-center justify-center border" style="background:rgba(52,211,153,.14);border-color:rgba(52,211,153,.4);color:#34d399">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
+                </div>
+                <h3 class="text-2xl font-extrabold">¡Gracias por escribirnos!</h3>
+                <p class="text-sm muted">Hemos registrado tu mensaje con el ticket <strong id="fbTicket" class="gold font-extrabold"></strong>.</p>
+                <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+                  <a id="fbWaLink" target="_blank" rel="noopener" class="btn-gold px-6 py-3 text-sm">Enviar también por WhatsApp</a>
+                  <button id="fbResetBtn" type="button" class="btn-line px-6 py-3 text-sm">Enviar otro mensaje</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="contacto" class="max-w-7xl mx-auto px-4 sm:px-6 pt-16 pb-10">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background:linear-gradient(135deg,#2563eb,#93c5fd)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0a0e1a" stroke-width="2.4" stroke-linecap="round"><path d="M3 12v0M7 8v8M11 4v16M15 9v6M19 6v12M22 10v4"/></svg>
+          </div>
+          <span class="brand text-xl font-extrabold">Alliege <span class="gold">Sound</span></span>
+        </div>
+        <p class="mt-4 text-sm muted leading-relaxed">Instrumentos musicales y audio profesional desde Huancavelica para todo el Perú.</p>
+      </div>
+      <div>
+        <h3 class="font-bold text-base mb-4">Visítanos</h3>
+        <p class="text-sm muted leading-relaxed">Av. Universitaria S/N Paturpampa Lote 2<br>Huancavelica, Perú</p>
+        <a href="https://wa.me/51953492076" target="_blank" rel="noopener" class="mt-4 inline-flex items-center gap-2 text-sm font-bold gold hover:text-[#93c5fd] transition">WhatsApp: 953 492 076 →</a>
+      </div>
+      <div>
+        <h3 class="font-bold text-base mb-4">Horario de atención</h3>
+        <p class="text-sm muted leading-relaxed">
+          <strong class="text-[#cbd5e1]">Lunes a sábado:</strong> 9:00 a.m. a 8:00 p.m.<br>
+          <strong class="text-[#cbd5e1] block mt-2">Domingos:</strong> 9:30 a.m. a 2:00 p.m.
+        </p>
+      </div>
+      <div>
+        <h3 class="font-bold text-base mb-4">Medios de pago</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3 py-1 rounded-lg text-xs font-bold border" style="background:#111827;border-color:#1e2a45">Visa</span>
+          <span class="px-3 py-1 rounded-lg text-xs font-bold border" style="background:#111827;border-color:#1e2a45">Mastercard</span>
+          <span class="px-3 py-1 rounded-lg text-xs font-bold border" style="background:#111827;border-color:#1e2a45">Yape</span>
+          <span class="px-3 py-1 rounded-lg text-xs font-bold border" style="background:#111827;border-color:#1e2a45">Plin</span>
+          <span class="px-3 py-1 rounded-lg text-xs font-bold border" style="background:#111827;border-color:#1e2a45">BCP</span>
+          <span class="px-3 py-1 rounded-lg text-xs font-bold border" style="background:#111827;border-color:#1e2a45">Interbank</span>
+        </div>
+      </div>
+    </div>
+    <div class="mt-12 pt-6 border-t flex flex-col sm:flex-row justify-between items-center gap-3 text-xs muted" style="border-color:#1e2a45">
+      <p>© <span id="year"></span> Alliege Sound · Av. Universitaria S/N Paturpampa Lote 2, Huancavelica, Perú.</p>
+      <p>Precios referenciales en soles (S/), sujetos a stock.</p>
+    </div>
+  </footer>
+
+  <!-- Botón Flotante WhatsApp -->
+  <a href="https://wa.me/51953492076?text=Hola%20Alliege%20Sound%2C%20quisiera%20hacer%20una%20consulta." target="_blank" rel="noopener" class="wa-fab w-14 h-14 rounded-full flex items-center justify-center" aria-label="Chatear por WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.264 8.264 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.183 8.183 0 0 1 2.41 5.83c.02 4.54-3.68 8.23-8.22 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/>
+    </svg>
+  </a>
+
+  <!-- Botón Flotante Asistente IA (Esquina inferior izquierda) -->
+  <button id="aiFab" type="button" class="ai-fab h-14 px-4 sm:px-5 rounded-full flex items-center justify-center gap-2 font-extrabold text-sm" aria-label="Abrir Alliege AI, Asistente de Compra">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/>
+    </svg>
+    <span class="hidden sm:inline">Asistente IA</span>
+  </button>
+
+  <!-- Panel / Chat de Alliege AI -->
+  <section id="aiPanel" role="dialog" aria-modal="false" aria-label="Alliege AI · Asesor Musical">
+    <div class="flex items-center justify-between px-4 py-3.5 border-b shrink-0" style="background:#0f1424;border-color:#1e2a45">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background:linear-gradient(135deg,#2563eb,#93c5fd);color:#0a0e1a">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg>
+        </div>
+        <div class="min-w-0">
+          <h2 class="text-sm font-extrabold truncate">Alliege AI · Asesor Musical</h2>
+          <p class="text-[11px] flex items-center gap-1.5 text-[#34d399] font-semibold">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#34d399]"></span>
+            En línea · Guía de compra
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1">
+        <button id="aiResetBtn" type="button" class="p-2 rounded-lg hover:bg-white/10 text-[#94a3b8] hover:text-white transition" title="Reiniciar conversación" aria-label="Reiniciar conversación">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        </button>
+        <button id="aiCloseBtn" type="button" class="p-2 rounded-lg hover:bg-white/10 text-[#94a3b8] hover:text-white transition" title="Cerrar asistente" aria-label="Cerrar asistente">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="aiMessages" class="flex-1 overflow-y-auto p-4 space-y-3.5 text-sm"></div>
+
+    <div class="p-3 border-t shrink-0 space-y-2" style="background:#0f1424;border-color:#1e2a45">
+      <form id="aiForm" class="flex gap-2">
+        <input id="aiInput" type="text" class="inp !py-2.5 !px-3.5 !text-sm !rounded-xl" placeholder="Ej. quiero tocar huayno o rock, o presupuesto S/ 600..." autocomplete="off">
+        <button type="submit" class="btn-gold px-4 !rounded-xl shrink-0 flex items-center justify-center" aria-label="Enviar pregunta">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+        </button>
+      </form>
+      <div class="flex items-center justify-between gap-2 px-1">
+        <span class="text-[10px] muted">Recomendaciones reales del catálogo (42)</span>
+        <a id="aiWaLink" href="https://wa.me/51953492076" target="_blank" rel="noopener" class="text-[11px] font-bold text-[#34d399] hover:underline shrink-0">Continuar por WhatsApp →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL CUENTA DE USUARIO (Auth + Perfil + Historial) -->
+  <div id="ovAcc" class="ovl fixed inset-0 z-[58] bg-black/85 backdrop-blur-sm overflow-y-auto">
+    <div class="min-h-full flex items-center justify-center p-3 sm:p-6">
+      <div class="w-full max-w-2xl rounded-2xl border overflow-hidden" style="background:#111827;border-color:#1e2a45" role="dialog" aria-modal="true" aria-label="Mi cuenta">
+        <div class="flex items-center justify-between px-5 sm:px-7 py-4 border-b" style="background:#0f1424;border-color:#1e2a45">
+          <div>
+            <h2 id="accTitle" class="text-xl sm:text-2xl font-extrabold">Mi cuenta</h2>
+            <p id="accSub" class="text-xs muted">Accede para autocompletar tus datos y volver a comprar rápido</p>
+          </div>
+          <button id="closeAcc" type="button" class="p-2 rounded-xl hover:bg-white/10" aria-label="Cerrar ventana de cuenta">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <!-- Vista Auth (Iniciar sesión / Crear cuenta) -->
+        <div id="accAuthView" class="p-5 sm:p-7">
+          <div class="flex gap-2 p-1.5 rounded-xl mb-6 border" style="background:#0a0e1a;border-color:#1e2a45">
+            <button id="tabLogin" type="button" class="tab-btn active">Iniciar sesión</button>
+            <button id="tabRegister" type="button" class="tab-btn">Crear cuenta</button>
+          </div>
+
+          <form id="loginForm" novalidate class="space-y-4">
+            <div><label class="lbl" for="lEmail">Correo electrónico</label><input id="lEmail" type="email" class="inp" placeholder="correo@ejemplo.com" autocomplete="email"><p class="err"></p></div>
+            <div><label class="lbl" for="lPass">Contraseña</label><input id="lPass" type="password" class="inp" placeholder="Tu contraseña" autocomplete="current-password"><p class="err"></p></div>
+            <p id="loginGlobalErr" class="text-xs font-bold text-[#f87171] min-h-[1rem]"></p>
+            <button type="submit" class="btn-gold w-full py-3.5 text-sm sm:text-base">Ingresar a mi cuenta</button>
+          </form>
+
+          <form id="regForm" novalidate class="hidden space-y-3.5">
+            <div class="grid sm:grid-cols-2 gap-3.5">
+              <div><label class="lbl" for="rName">Nombres y apellidos</label><input id="rName" class="inp" placeholder="Ej. Juan Pérez Quispe" autocomplete="name"><p class="err"></p></div>
+              <div><label class="lbl" for="rDni">DNI (8 dígitos)</label><input id="rDni" class="inp" inputmode="numeric" maxlength="8" placeholder="00000000"><p class="err"></p></div>
+              <div><label class="lbl" for="rCel">Celular (WhatsApp)</label><input id="rCel" class="inp" inputmode="tel" maxlength="9" placeholder="9XXXXXXXX"><p class="err"></p></div>
+              <div><label class="lbl" for="rEmail">Correo electrónico</label><input id="rEmail" type="email" class="inp" placeholder="correo@ejemplo.com" autocomplete="email"><p class="err"></p></div>
+            </div>
+            <div><label class="lbl" for="rPass">Contraseña (mín. 6 caracteres)</label><input id="rPass" type="password" class="inp" placeholder="Crea una contraseña" autocomplete="new-password"><p class="err"></p></div>
+            <p id="regGlobalErr" class="text-xs font-bold text-[#f87171] min-h-[1rem]"></p>
+            <button type="submit" class="btn-gold w-full py-3.5 text-sm sm:text-base">Crear cuenta</button>
+          </form>
+        </div>
+
+        <!-- Vista Perfil e Historial -->
+        <div id="accProfileView" class="hidden p-5 sm:p-7 space-y-7">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b" style="border-color:#1e2a45">
+            <div>
+              <p class="text-xs uppercase tracking-wider muted font-bold">Sesión activa</p>
+              <p id="profGreeting" class="text-xl font-extrabold gold mt-0.5"></p>
+            </div>
+            <button id="logoutBtn" type="button" class="btn-line px-4 py-2 text-xs text-[#f87171] border-[#f87171]/30 hover:border-[#f87171]">Cerrar sesión</button>
+          </div>
+
+          <form id="profForm" novalidate class="space-y-3.5">
+            <h3 class="font-bold text-base">Mis datos personales</h3>
+            <div class="grid sm:grid-cols-2 gap-3.5">
+              <div><label class="lbl" for="pName">Nombres y apellidos</label><input id="pName" class="inp"><p class="err"></p></div>
+              <div><label class="lbl" for="pDni">DNI</label><input id="pDni" class="inp" maxlength="8" inputmode="numeric"><p class="err"></p></div>
+              <div><label class="lbl" for="pCel">Celular</label><input id="pCel" class="inp" maxlength="9" inputmode="tel"><p class="err"></p></div>
+              <div><label class="lbl" for="pEmail">Correo (no editable)</label><input id="pEmail" class="inp opacity-70" disabled></div>
+            </div>
+            <button type="submit" class="btn-gold px-6 py-2.5 text-sm">Guardar cambios</button>
+          </form>
+
+          <div class="pt-5 border-t" style="border-color:#1e2a45">
+            <h3 class="font-bold text-base mb-3">Historial de pedidos</h3>
+            <div id="orderHistory" class="space-y-3 max-h-64 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL VISTA RÁPIDA -->
+  <div id="ovQv" class="ovl fixed inset-0 z-[55] bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div id="qvDialog" class="w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-2xl border grid md:grid-cols-2" style="background:#111827;border-color:#1e2a45" role="dialog" aria-modal="true" aria-label="Vista rápida de producto">
+      <div class="p-4 sm:p-5 flex flex-col gap-3" style="background:#0f1424">
+        <div id="qvSwipeArea" class="relative aspect-[4/3] w-full rounded-xl overflow-hidden select-none touch-pan-y" style="background:#f7f9fc">
+          <div id="qvMedia" class="w-full h-full"></div>
+          <button id="qvPrev" type="button" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full flex items-center justify-center backdrop-blur-md border transition hover:border-[#3b82f6]" style="background:rgba(10,14,26,0.78);border-color:rgba(147,197,253,0.2);color:#fff" aria-label="Imagen anterior">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button id="qvNext" type="button" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full flex items-center justify-center backdrop-blur-md border transition hover:border-[#3b82f6]" style="background:rgba(10,14,26,0.78);border-color:rgba(147,197,253,0.2);color:#fff" aria-label="Imagen siguiente">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <span id="qvCounter" class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold backdrop-blur-md border" style="background:rgba(10,14,26,0.85);border-color:rgba(147,197,253,0.18);color:#93c5fd">1 / 4</span>
+          <span id="qvViewLabel" class="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-full text-[11px] font-bold backdrop-blur-md border" style="background:rgba(10,14,26,0.8);border-color:rgba(147,197,253,0.14);color:#cbd5e1">Vista frontal</span>
+        </div>
+        <div id="qvThumbs" class="grid grid-cols-4 gap-2"></div>
+      </div>
+
+      <div class="p-5 sm:p-8 flex flex-col">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span id="qvCat" class="text-xs font-extrabold uppercase tracking-wider gold"></span>
+            <h2 id="qvName" class="text-2xl font-extrabold mt-1 leading-tight"></h2>
+          </div>
+          <button id="closeQv" type="button" class="p-2 -mr-2 -mt-2 rounded-xl hover:bg-white/10" aria-label="Cerrar vista rápida">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div id="qvBadgeWrap" class="mt-3 flex items-center gap-2"></div>
+        <p id="qvDesc" class="mt-4 text-sm sm:text-base muted leading-relaxed flex-1"></p>
+
+        <div class="mt-6 pt-5 border-t space-y-4" style="border-color:#1e2a45">
+          <div class="flex items-baseline justify-between">
+            <span class="text-xs uppercase tracking-wider muted font-bold">Precio referencial</span>
+            <span id="qvPrice" class="text-3xl font-extrabold gold"></span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="flex items-center rounded-xl border p-1" style="background:#1a2235;border-color:#1e2a45">
+              <button id="qvQtyDec" type="button" class="w-9 h-9 rounded-lg hover:bg-white/10 font-bold text-lg" aria-label="Disminuir cantidad">−</button>
+              <span id="qvQtyVal" class="w-9 text-center font-extrabold">1</span>
+              <button id="qvQtyInc" type="button" class="w-9 h-9 rounded-lg hover:bg-white/10 font-bold text-lg" aria-label="Aumentar cantidad">+</button>
+            </div>
+            <button id="qvAdd" type="button" class="btn-gold flex-1 py-3.5 rounded-xl text-sm sm:text-base">Agregar al carrito</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARRITO LATERAL -->
+  <div id="ovCart" class="ovl fixed inset-0 z-50 bg-black/75 backdrop-blur-sm"></div>
+  <aside id="drawer" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md flex flex-col border-l" style="background:#111827;border-color:#1e2a45" aria-label="Carrito de compras">
+    <div class="flex items-center justify-between p-5 border-b" style="border-color:#1e2a45">
+      <div>
+        <h2 class="text-xl font-extrabold">Tu carrito</h2>
+        <p id="cartSubInfo" class="text-xs muted mt-0.5">0 productos seleccionados</p>
+      </div>
+      <button id="closeCart" type="button" class="p-2 rounded-xl hover:bg-white/10" aria-label="Cerrar carrito">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+    <div class="p-5 border-t space-y-3" style="border-color:#1e2a45;background:rgba(10,14,26,0.5);padding-bottom:calc(20px + env(safe-area-inset-bottom))">
+      <div class="flex justify-between items-baseline">
+        <span class="text-sm font-semibold muted">Total estimado</span>
+        <span id="cartTotal" class="text-2xl font-extrabold gold">S/ 0</span>
+      </div>
+      <button id="checkoutBtn" type="button" class="btn-gold w-full py-3.5 rounded-xl text-sm sm:text-base">Finalizar compra</button>
+      <button id="waBtn" type="button" class="btn-line w-full py-3 rounded-xl text-sm">Pedir directo por WhatsApp</button>
+      <button id="clearBtn" type="button" class="w-full py-1 text-xs font-semibold muted hover:text-[#f87171] transition">Vaciar carrito</button>
+    </div>
+  </aside>
+
+  <!-- CHECKOUT -->
+  <div id="ovCo" class="ovl fixed inset-0 z-[60] bg-black/85 backdrop-blur-sm overflow-y-auto">
+    <div class="min-h-full flex items-start justify-center p-3 sm:p-6">
+      <div class="w-full max-w-5xl rounded-2xl border my-3 sm:my-6 overflow-hidden" style="background:#0a0e1a;border-color:#1e2a45" role="dialog" aria-modal="true" aria-label="Finalizar compra">
+        <div class="flex items-center justify-between px-5 sm:px-7 py-4 border-b" style="background:#111827;border-color:#1e2a45">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold">Finalizar compra</h2>
+            <p class="text-xs muted">Completa tus datos para confirmar stock y entrega</p>
+          </div>
+          <button id="closeCo" type="button" class="p-2 rounded-xl hover:bg-white/10" aria-label="Cerrar checkout">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <form id="coForm" novalidate class="grid lg:grid-cols-5 gap-8 p-5 sm:p-7">
+          <div class="lg:col-span-3 space-y-8">
+            <fieldset>
+              <legend class="font-bold text-lg mb-3 flex items-center gap-2"><span class="w-6 h-6 rounded-full text-xs flex items-center justify-center font-extrabold" style="background:#3b82f6;color:#fff">1</span>Datos de contacto</legend>
+              <div class="grid sm:grid-cols-2 gap-3.5">
+                <div><label class="lbl" for="nombre">Nombres y apellidos</label><input class="inp" id="nombre" placeholder="Ej. Juan Pérez Quispe" autocomplete="name"><p class="err"></p></div>
+                <div><label class="lbl" for="dni">DNI (8 dígitos)</label><input class="inp" id="dni" inputmode="numeric" maxlength="8" placeholder="00000000"><p class="err"></p></div>
+                <div><label class="lbl" for="cel">Celular (WhatsApp)</label><input class="inp" id="cel" inputmode="tel" maxlength="11" placeholder="9XX XXX XXX" autocomplete="tel"><p class="err"></p></div>
+                <div><label class="lbl" for="email">Correo electrónico</label><input class="inp" id="email" type="email" placeholder="correo@ejemplo.com" autocomplete="email"><p class="err"></p></div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend class="font-bold text-lg mb-3 flex items-center gap-2"><span class="w-6 h-6 rounded-full text-xs flex items-center justify-center font-extrabold" style="background:#3b82f6;color:#fff">2</span>Entrega</legend>
+              <div class="grid sm:grid-cols-2 gap-3">
+                <label class="opt">
+                  <input type="radio" name="ent" value="tienda" checked>
+                  <span><strong class="block text-sm">Recojo en tienda</strong><span class="text-xs muted">Av. Universitaria S/N Paturpampa Lote 2, Huancavelica · Gratis</span></span>
+                </label>
+                <label class="opt">
+                  <input type="radio" name="ent" value="envio">
+                  <span><strong class="block text-sm">Envío a provincia</strong><span class="text-xs muted">Costo confirmado por WhatsApp</span></span>
+                </label>
+              </div>
+              <div id="envBox" class="hidden grid sm:grid-cols-2 gap-3.5 mt-4 p-4 rounded-xl border" style="background:#111827;border-color:#1e2a45">
+                <div>
+                  <label class="lbl" for="prov">Provincia</label>
+                  <select class="inp cursor-pointer" id="prov">
+                    <option value="">Selecciona tu provincia</option>
+                    <option>Huancavelica</option><option>Acobamba</option><option>Angaraes (Lircay)</option>
+                    <option>Castrovirreyna</option><option>Churcampa</option><option>Huaytará</option><option>Tayacaja</option>
+                  </select><p class="err"></p>
+                </div>
+                <div><label class="lbl" for="dist">Distrito</label><input class="inp" id="dist" placeholder="Ej. Lircay"><p class="err"></p></div>
+                <div class="sm:col-span-2"><label class="lbl" for="dir">Dirección o agencia de envío</label><input class="inp" id="dir" placeholder="Calle, referencia o nombre de agencia" autocomplete="street-address"><p class="err"></p></div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend class="font-bold text-lg mb-3 flex items-center gap-2"><span class="w-6 h-6 rounded-full text-xs flex items-center justify-center font-extrabold" style="background:#3b82f6;color:#fff">3</span>Método de pago</legend>
+              <div class="grid gap-3">
+                <label class="opt"><input type="radio" name="pago" value="tarjeta" checked><span class="flex-1"><strong class="block text-sm">Tarjeta de crédito o débito</strong><span class="text-xs muted">Visa, Mastercard, American Express, Diners</span></span></label>
+                <label class="opt"><input type="radio" name="pago" value="yape"><span><strong class="block text-sm">Yape o Plin</strong><span class="text-xs muted">Te enviamos el código QR por WhatsApp</span></span></label>
+                <label class="opt"><input type="radio" name="pago" value="transf"><span><strong class="block text-sm">Transferencia BCP o Interbank</strong><span class="text-xs muted">Te enviamos los datos de cuenta por WhatsApp</span></span></label>
+              </div>
+              <div id="cardBox" class="mt-4 p-4 sm:p-5 rounded-xl border grid sm:grid-cols-2 gap-3.5" style="border-color:#1e2a45;background:#111827">
+                <div class="sm:col-span-2"><label class="lbl" for="cnum">Número de tarjeta <span id="brand" class="gold font-extrabold ml-1"></span></label><input class="inp" id="cnum" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000 0000" maxlength="23"><p class="err"></p></div>
+                <div class="sm:col-span-2"><label class="lbl" for="cname">Nombre como aparece en la tarjeta</label><input class="inp" id="cname" autocomplete="off" placeholder="JUAN PEREZ" style="text-transform:uppercase"><p class="err"></p></div>
+                <div><label class="lbl" for="cexp">Vencimiento (MM/AA)</label><input class="inp" id="cexp" inputmode="numeric" autocomplete="off" placeholder="MM/AA" maxlength="5"><p class="err"></p></div>
+                <div><label class="lbl" for="ccvv">CVV</label><input class="inp" id="ccvv" inputmode="numeric" autocomplete="off" type="password" maxlength="4" placeholder="•••"><p class="err"></p></div>
+                <p class="sm:col-span-2 text-xs muted">Validación local (Luhn). Los datos de tarjeta nunca se guardan ni se envían por WhatsApp.</p>
+              </div>
+            </fieldset>
+          </div>
+
+          <aside class="lg:col-span-2">
+            <div class="lg:sticky lg:top-6 p-5 sm:p-6 rounded-2xl border" style="background:#111827;border-color:#1e2a45">
+              <h3 class="font-bold text-lg mb-4">Resumen del pedido</h3>
+              <div id="sumItems" class="space-y-3 text-sm max-h-64 overflow-y-auto pr-1"></div>
+              <div class="border-t mt-4 pt-4 space-y-2.5 text-sm" style="border-color:#1e2a45">
+                <div class="flex justify-between"><span class="muted">Subtotal</span><span id="sumSub" class="font-semibold"></span></div>
+                <div class="flex justify-between"><span class="muted">Envío</span><span id="sumShip" class="font-semibold text-[#34d399]">Gratis</span></div>
+                <div class="flex justify-between text-xl font-extrabold pt-3 border-t" style="border-color:#1e2a45"><span>Total</span><span id="sumTotal" class="gold"></span></div>
+              </div>
+              <button id="payBtn" type="submit" class="btn-gold w-full py-4 rounded-xl mt-6 text-sm sm:text-base">Confirmar pedido</button>
+            </div>
+          </aside>
+        </form>
+
+        <div id="done" class="hidden p-8 sm:p-14 text-center">
+          <div class="w-16 h-16 rounded-full mx-auto flex items-center justify-center border" style="background:rgba(52,211,153,.14);border-color:rgba(52,211,153,.4);color:#34d399">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold mt-5">¡Pedido recibido!</h2>
+          <p class="mt-2 muted">Número de pedido: <strong id="orderId" class="gold font-extrabold text-lg"></strong></p>
+          <p class="mt-4 max-w-md mx-auto muted text-sm leading-relaxed">Envía el resumen por WhatsApp para que un asesor confirme stock, pago y entrega en Huancavelica o provincia.</p>
+          <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+            <a id="doneWa" target="_blank" rel="noopener" class="btn-gold px-8 py-4 rounded-xl text-sm sm:text-base">Enviar resumen por WhatsApp</a>
+            <button id="doneClose" type="button" class="btn-line px-8 py-4 rounded-xl text-sm sm:text-base">Seguir comprando</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =========================================================================
+       MOTOR DE ILUSTRACIONES SVG HD LOCALES (FALLBACK)
+       ========================================================================= */
+    const WA = "51953492076";
+    const VIEW_LABELS = ["Vista frontal", "Detalle / Zoom", "Acabado / Madera", "Ficha técnica"];
+
+    function svgWrap(inner, bgA = "#1a2a40", bgB = "#0a0e1a") {
+      return "data:image/svg+xml;utf8," + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480">` +
+        `<defs><radialGradient id="bg" cx="50%" cy="38%" r="70%"><stop offset="0%" stop-color="${bgA}"/><stop offset="100%" stop-color="${bgB}"/></radialGradient>` +
+        `<filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#000" flood-opacity="0.65"/></filter></defs>` +
+        `<rect width="640" height="480" fill="url(#bg)"/>` +
+        `<ellipse cx="320" cy="415" rx="180" ry="18" fill="#000" opacity="0.45"/>` + inner + `</svg>`
+      );
+    }
+
+    function specCard(title, spec, accent) {
+      const parts = spec.split("·").map(s => s.trim());
+      return svgWrap(`
+        <rect x="56" y="64" width="528" height="352" rx="24" fill="#111827" stroke="${accent}" stroke-width="3"/>
+        <text x="92" y="116" fill="#93c5fd" font-family="sans-serif" font-size="14" font-weight="800" letter-spacing="2">FICHA TÉCNICA · ALLIEGE SOUND</text>
+        <text x="92" y="156" fill="#f0f4ff" font-family="sans-serif" font-size="22" font-weight="800">${title.slice(0, 34)}</text>
+        <line x1="92" y1="180" x2="548" y2="180" stroke="#1e2a45" stroke-width="2"/>
+        ${parts.map((pt, i) => `
+          <rect x="92" y="${204 + i*48}" width="456" height="36" rx="8" fill="#1a2235"/>
+          <circle cx="114" cy="${222 + i*48}" r="5" fill="#3b82f6"/>
+          <text x="132" y="${227 + i*48}" fill="#cbd5e1" font-family="sans-serif" font-size="15" font-weight="600">${pt}</text>
+        `).join("")}
+        <text x="92" y="390" fill="#94a3b8" font-family="sans-serif" font-size="12" font-weight="600">Av. Universitaria S/N Paturpampa Lote 2 · Huancavelica</text>
+      `);
+    }
+
+    function drawAcousticGuitar(c1, c2, neck, view, title, spec) {
+      if (view === 3) return specCard(title, spec, c1);
+      return svgWrap(`
+        <g filter="url(#sh)" transform="translate(0,6)">
+          <path d="M300 44 h40 l4 56 h-48 z" fill="${neck}" stroke="#0a0e1a" stroke-width="2"/>
+          <rect x="307" y="100" width="26" height="150" fill="#231812"/>
+          <path d="M320 205 c-48 0 -76 28 -76 62 c0 24 16 36 16 52 c0 20 -34 32 -34 68 c0 50 42 74 94 74 c52 0 94 -24 94 -74 c0 -36 -34 -48 -34 -68 c0 -16 16 -28 16 -52 c0 -34 -28 -62 -76 -62z" fill="${c1}" stroke="${c2}" stroke-width="5"/>
+          <circle cx="320" cy="285" r="34" fill="#120e0b" stroke="#93c5fd" stroke-width="3.5"/>
+          <rect x="282" y="365" width="76" height="16" rx="5" fill="#1f1712"/>
+        </g>
+      `);
+    }
+
+    function drawElectricGuitar(c1, c2, pick, view, title, spec) {
+      if (view === 3) return specCard(title, spec, c1);
+      return svgWrap(`
+        <g filter="url(#sh)" transform="translate(0,8)">
+          <path d="M302 42 h34 l8 56 h-42 z" fill="${c2}"/>
+          <rect x="309" y="98" width="22" height="156" fill="#2c221b"/>
+          <path d="M294 218 c-24 -12 -46 4 -42 36 c4 22 22 30 16 54 c-12 28 -44 48 -36 86 c8 44 46 66 88 66 c46 0 82 -26 88 -68 c6 -34 -22 -52 -24 -76 c-2 -24 22 -36 22 -64 c0 -28 -26 -44 -48 -24 c-14 14 -16 24 -38 22 c-16 -2 -16 -24 -26 -32z" fill="${c1}" stroke="${c2}" stroke-width="4"/>
+          <path d="M300 264 c-18 18 -20 66 -8 96 c18 24 62 18 76 -12 c10 -24 -14 -40 -26 -62 c-8 -16 -22 -32 -42 -22z" fill="${pick}" opacity="0.95"/>
+        </g>
+      `);
+    }
+
+    function drawSmallString(c1, c2, strings, view, title, spec) {
+      if (view === 3) return specCard(title, spec, c1);
+      return svgWrap(`
+        <g filter="url(#sh)" transform="translate(0,18)">
+          <path d="M300 66 h40 l4 52 h-48 z" fill="${c2}"/>
+          <rect x="307" y="118" width="26" height="114" fill="#231812"/>
+          <path d="M320 206 c-50 0 -64 28 -64 58 c0 20 12 30 12 42 c0 16 -24 24 -24 54 c0 42 32 62 76 62 c44 0 76 -20 76 -62 c0 -30 -24 -38 -24 -54 c0 -12 12 -22 12 -42 c0 -30 -14 -58 -64 -58z" fill="${c1}" stroke="${c2}" stroke-width="5"/>
+          <circle cx="320" cy="274" r="28" fill="#120e0b" stroke="#93c5fd" stroke-width="3.2"/>
+        </g>
+      `);
+    }
+
+    function drawStringsPack(accent, view, title, spec) {
+      if (view === 3) return specCard(title, spec, accent);
+      return svgWrap(`
+        <g filter="url(#sh)">
+          <rect x="200" y="78" width="240" height="324" rx="18" fill="#111827" stroke="${accent}" stroke-width="4"/>
+          <rect x="218" y="96" width="204" height="80" rx="10" fill="${accent}"/>
+          <text x="320" y="132" text-anchor="middle" fill="#0a0e1a" font-family="sans-serif" font-size="16" font-weight="900">ALLIEGE SOUND</text>
+          <circle cx="320" cy="272" r="68" fill="none" stroke="${accent}" stroke-width="8" opacity="0.9"/>
+        </g>
+      `);
+    }
+
+    function drawAudio(type, accent, view, title, spec) {
+      if (view === 3) return specCard(title, spec, accent);
+      return svgWrap(`
+        <g filter="url(#sh)">
+          <rect x="200" y="80" width="240" height="320" rx="24" fill="#111827" stroke="${accent}" stroke-width="4"/>
+          <circle cx="320" cy="180" r="38" fill="#1a2235" stroke="${accent}" stroke-width="3"/>
+          <circle cx="320" cy="300" r="74" fill="#1a2235" stroke="#2d3a55" stroke-width="5"/>
+          <circle cx="320" cy="300" r="24" fill="${accent}" opacity="0.9"/>
+        </g>
+      `);
+    }
+
+    const makeImgs = fn => [0, 1, 2, 3].map(v => fn(v));
+
+    /* =========================================================================
+       CATÁLOGO OFICIAL DE 42 PRODUCTOS
+       ========================================================================= */
+    const PRODUCTS = [
+      // 12 GUITARRAS
+      { id: 1, name: "Guitarra acústica Yamaha F310", cat: "Guitarras", badge: "Más vendido", price: 650, desc: "Tapa de abeto, fondo y aros de meranti. Sonido cálido, equilibrado y cómodo para aprender y tocar en vivo.", imgs: makeImgs(v => drawAcousticGuitar("#c98b49", "#5c3416", "#3d2412", v, "Yamaha F310", "Tapa de abeto · Fondo meranti · 20 trastes")) },
+      { id: 2, name: "Guitarra clásica Yamaha C40", cat: "Guitarras", badge: "Más vendido", price: 590, desc: "La guitarra clásica de nylon más recomendada para estudiantes y academias por su excelente afinación y tacto suave.", imgs: makeImgs(v => drawAcousticGuitar("#d9a15b", "#6e4320", "#3a2314", v, "Yamaha C40", "Cuerdas de nylon · Tapa de abeto · Escala 650mm")) },
+      { id: 3, name: "Guitarra acústica Ibanez AW54", cat: "Guitarras", badge: "Pro", price: 1180, desc: "Tapa sólida de okoume con acabado open pore natural. Gran proyección y medios profundos.", imgs: makeImgs(v => drawAcousticGuitar("#8a542f", "#3e2210", "#26150b", v, "Ibanez AW54", "Tapa sólida Okoume · Acabado Open Pore · Dreadnought")) },
+      { id: 4, name: "Guitarra acústica Fender CD-60S", cat: "Guitarras", badge: "Stock disponible", price: 1090, desc: "Cuerpo dreadnought con tapa sólida de abeto, diapasón de nogal y bordes redondeados.", imgs: makeImgs(v => drawAcousticGuitar("#e0b377", "#6b4322", "#332013", v, "Fender CD-60S", "Tapa sólida abeto · Diapasón nogal · Caoba laminada")) },
+      { id: 5, name: "Guitarra acústica Takamine GD20", cat: "Guitarras", badge: "Pro", price: 1490, desc: "Construcción en cedro sólido y caoba que entrega un tono cálido, detallado y muy expresivo.", imgs: makeImgs(v => drawAcousticGuitar("#b36d39", "#4f2a12", "#2b170b", v, "Takamine GD20", "Cedro sólido · Aros de caoba · Acabado satinado")) },
+      { id: 6, name: "Guitarra eléctrica Fender Player Stratocaster", cat: "Guitarras", badge: "Pro", price: 3250, desc: "Tres pastillas single-coil Alnico 5, puente de trémolo de 2 puntos y el sonido cristalino icónico de Fender.", imgs: makeImgs(v => drawElectricGuitar("#d9d1c5", "#4f463d", "#f5f1ea", v, "Fender Player Strat", "Aliso · 3 Single-Coil Alnico 5 · Mástil arce")) },
+      { id: 7, name: "Guitarra eléctrica Gibson Les Paul Studio", cat: "Guitarras", badge: "Pro", price: 5400, desc: "Cuerpo de caoba con tapa de arce, pastillas humbucker de alta salida y sustain legendario.", imgs: makeImgs(v => drawElectricGuitar("#7a1c1c", "#2e0808", "#1a1412", v, "Gibson Les Paul", "Caoba y arce · Dual Humbucker · Sustain clásico")) },
+      { id: 8, name: "Guitarra eléctrica Ibanez GRG170DX", cat: "Guitarras", badge: "Más vendido", price: 1290, desc: "Configuración HSH súper versátil, mástil rápido de arce e incrustaciones sharktooth.", imgs: makeImgs(v => drawElectricGuitar("#1f2e4d", "#0e1526", "#161616", v, "Ibanez GRG170DX", "Configuración HSH · Mástil rápido · Puente trémolo")) },
+      { id: 9, name: "Guitarra electroacústica Epiphone Hummingbird", cat: "Guitarras", badge: "Pro", price: 1950, desc: "Tapa sólida de abeto Sitka con preamplificador Fishman integrado lista para el escenario.", imgs: makeImgs(v => drawAcousticGuitar("#b84b29", "#4d1a0b", "#2a120a", v, "Epiphone Hummingbird", "Electroacústica · Preamp Fishman · Tapa Sitka")) },
+      { id: 10, name: "Guitarra clásica Cordoba C5", cat: "Guitarras", badge: "Pro", price: 1650, desc: "Tapa sólida de cedro rojo canadiense con varetaje español tradicional.", imgs: makeImgs(v => drawAcousticGuitar("#a96231", "#47250e", "#2d180b", v, "Cordoba C5", "Cedro rojo sólido · Varetaje español · Nylon")) },
+      { id: 11, name: "Guitarra acústica Taylor GS Mini", cat: "Guitarras", badge: "Pro", price: 2590, desc: "Tamaño compacto con sonido de guitarra grande. Incluye funda acolchada original.", imgs: makeImgs(v => drawAcousticGuitar("#d19c63", "#593818", "#2d1c0d", v, "Taylor GS Mini", "Compacta de viaje · Tapa sólida · Funda incluida")) },
+      { id: 12, name: "Guitarra eléctrica Yamaha Pacifica 112V", cat: "Guitarras", badge: "Más vendido", price: 1380, desc: "Configuración HSS con coil-split, cuerpo de aliso y excelente estabilidad de afinación.", imgs: makeImgs(v => drawElectricGuitar("#222222", "#0f0f0f", "#f0e8da", v, "Yamaha Pacifica 112V", "Configuración HSS · Aliso · Coil-split")) },
+
+      // 5 UKELELES
+      { id: 13, name: "Ukelele Soprano Kala KA-15S", cat: "Ukeleles", badge: "Más vendido", price: 320, desc: "El soprano estándar en caoba satinada. Sonido brillante, alegre y fácil de transportar.", imgs: makeImgs(v => drawSmallString("#a96839", "#4a2912", 4, v, "Kala KA-15S", "Tamaño Soprano · Caoba satinada · 4 cuerdas")) },
+      { id: 14, name: "Ukelele Concierto Lanikai MA-C", cat: "Ukeleles", badge: "Stock disponible", price: 460, desc: "Tamaño concierto con mayor espacio entre trastes, cuerdas D'Addario EJ88 y acabado impecable.", imgs: makeImgs(v => drawSmallString("#c28044", "#543215", 4, v, "Lanikai MA-C", "Tamaño Concierto · Cuerdas D'Addario · Funda")) },
+      { id: 15, name: "Ukelele Tenor Cordoba 15TM", cat: "Ukeleles", badge: "Pro", price: 580, desc: "Cuerpo tenor de caoba con tono profundo y lleno, roseta de abulón y clavijeros de precisión.", imgs: makeImgs(v => drawSmallString("#94552b", "#3d210f", 4, v, "Cordoba 15TM", "Tamaño Tenor · Roseta abulón · Caoba")) },
+      { id: 16, name: "Ukelele Electroacústico Fender Grace VanderWaal", cat: "Ukeleles", badge: "Pro", price: 690, desc: "Diseño signature con preamplificador Fishman Kula y afinador integrado para tocar en vivo.", imgs: makeImgs(v => drawSmallString("#8d6748", "#3d2a1b", 4, v, "Fender Electroacústico", "Preamp Fishman Kula · Afinador · Salida Plug")) },
+      { id: 17, name: "Ukelele Barítono Mahalo MK1", cat: "Ukeleles", badge: "Stock disponible", price: 290, desc: "Afinación D-G-B-E similar a las 4 cuerdas agudas de la guitarra. Incluye funda protectora.", imgs: makeImgs(v => drawSmallString("#d39b59", "#5c3c19", 4, v, "Mahalo MK1", "Tamaño Barítono · Afinación D-G-B-E · Funda")) },
+
+      // 5 CHARANGOS
+      { id: 18, name: "Charango Profesional de Naranjillo", cat: "Charangos", badge: "Pro", price: 850, desc: "Tallado en una sola pieza de madera de naranjillo estacionada, diapasón de ébano y sonido cristalino.", imgs: makeImgs(v => drawSmallString("#c98a3b", "#593511", 10, v, "Charango Naranjillo", "10 cuerdas · Madera naranjillo · Diapasón ébano")) },
+      { id: 19, name: "Charango de Estudio en Madera Seleccionada", cat: "Charangos", badge: "Más vendido", price: 380, desc: "Ideal para aprender repertorio andino y folclórico con afinación precisa y gran comodidad.", imgs: makeImgs(v => drawSmallString("#b57338", "#4d2b11", 10, v, "Charango Estudio", "10 cuerdas · Madera estacionada · Incluye funda")) },
+      { id: 20, name: "Charango Electroacústico con Preamp", cat: "Charangos", badge: "Pro", price: 980, desc: "Equipado con ecualizador activo de 3 bandas y salida jack para amplificación limpia en escenarios.", imgs: makeImgs(v => drawSmallString("#995826", "#3d1e09", 10, v, "Charango Electroacústico", "Preamp activo · EQ 3 bandas · 10 cuerdas")) },
+      { id: 21, name: "Ronroco Andino de Concierto", cat: "Charangos", badge: "Pro", price: 1150, desc: "Caja más grande y registro grave envolvente. Acabado artesanal de luthier para grabación y concierto.", imgs: makeImgs(v => drawSmallString("#7a431f", "#33190a", 10, v, "Ronroco Concierto", "Registro grave · Luthier · Acabado concierto")) },
+      { id: 22, name: "Charango Artesanal Tallado", cat: "Charangos", badge: "Artesanal", price: 520, desc: "Trabajo de tallado andino en la caja posterior, afinación firme y gran estética de colección.", imgs: makeImgs(v => drawSmallString("#d69e52", "#613f16", 10, v, "Charango Tallado", "Tallado andino · 10 cuerdas · Colección")) },
+
+      // 15 CUERDAS
+      { id: 23, name: "Cuerdas D'Addario EJ45 clásica tensión normal", cat: "Cuerdas", badge: "Más vendido", price: 58, desc: "El encordado de nylon más popular del mundo para guitarra clásica. Balance ideal entre tono y comodidad.", imgs: makeImgs(v => drawStringsPack("#3b82f6", v, "D'Addario EJ45", "Guitarra clásica · Tensión normal · Nylon")) },
+      { id: 24, name: "Cuerdas D'Addario EJ46 tensión alta", cat: "Cuerdas", badge: "Pro", price: 62, desc: "Mayor volumen, proyección y resistencia al ataque para guitarristas clásicos y folclóricos exigentes.", imgs: makeImgs(v => drawStringsPack("#60a5fa", v, "D'Addario EJ46", "Guitarra clásica · Tensión alta · Nylon")) },
+      { id: 25, name: "Cuerdas Savarez 500CR Cristal Corum", cat: "Cuerdas", badge: "Pro", price: 78, desc: "Fabricadas en Francia. Respuesta rápida, agudos cristalinos y bajos potentes de larga duración.", imgs: makeImgs(v => drawStringsPack("#4a90e2", v, "Savarez 500CR", "Guitarra clásica · Francia · Alta proyección")) },
+      { id: 26, name: "Cuerdas Ernie Ball Regular Slinky 10-46", cat: "Cuerdas", badge: "Más vendido", price: 38, desc: "Calibre .010-.046 de acero niquelado. El estándar del rock y pop por su brillo y flexibilidad.", imgs: makeImgs(v => drawStringsPack("#3b82f6", v, "Ernie Ball 10-46", "Guitarra eléctrica · Acero niquelado · Calibre .010")) },
+      { id: 27, name: "Cuerdas Ernie Ball Super Slinky 9-42", cat: "Cuerdas", badge: "Stock disponible", price: 38, desc: "Calibre ligero .009-.042 ideal para solos rápidos y bendings suaves en guitarra eléctrica.", imgs: makeImgs(v => drawStringsPack("#818cf8", v, "Ernie Ball 9-42", "Guitarra eléctrica · Calibre .009 · Extra suave")) },
+      { id: 28, name: "Cuerdas Elixir Nanoweb Acoustic 11-52", cat: "Cuerdas", badge: "Pro", price: 95, desc: "Recubrimiento ultradelgado Nanoweb que protege contra la corrosión y extiende la vida útil 3x.", imgs: makeImgs(v => drawStringsPack("#93c5fd", v, "Elixir Nanoweb", "Guitarra acústica · 11-52 · Recubiertas")) },
+      { id: 29, name: "Cuerdas Martin MA140 bronce acústica", cat: "Cuerdas", badge: "Stock disponible", price: 42, desc: "Bronce 80/20 de calibre ligero .012-.054 que realza el brillo y sustain en guitarras acústicas.", imgs: makeImgs(v => drawStringsPack("#60a5fa", v, "Martin MA140", "Guitarra acústica · Bronce 80/20 · 12-54")) },
+      { id: 30, name: "Cuerdas D'Addario EJ26 Phosphor Bronze", cat: "Cuerdas", badge: "Más vendido", price: 48, desc: "Calibre .011-.052 Custom Light con calidez clásica y gran confort para rasgueo.", imgs: makeImgs(v => drawStringsPack("#3b82f6", v, "D'Addario EJ26", "Guitarra acústica · Fósforo bronce · 11-52")) },
+      { id: 31, name: "Cuerdas Aquila New Nylgut ukelele soprano", cat: "Cuerdas", badge: "Más vendido", price: 45, desc: "Material sintético que emula la calidez de la tripa natural con estabilidad superior.", imgs: makeImgs(v => drawStringsPack("#34d399", v, "Aquila Soprano", "Ukelele soprano · New Nylgut · Italia")) },
+      { id: 32, name: "Cuerdas Aquila ukelele concierto", cat: "Cuerdas", badge: "Stock disponible", price: 48, desc: "Juego calibrado especialmente para escala concierto. Tono dulce y gran durabilidad.", imgs: makeImgs(v => drawStringsPack("#2dd4bf", v, "Aquila Concierto", "Ukelele concierto · New Nylgut · 4 cuerdas")) },
+      { id: 33, name: "Cuerdas Aquila ukelele tenor", cat: "Cuerdas", badge: "Stock disponible", price: 52, desc: "Diseñadas para ukelele tenor en afinación estándar High G. Excelente respuesta armónica.", imgs: makeImgs(v => drawStringsPack("#4d8be6", v, "Aquila Tenor", "Ukelele tenor · High G · New Nylgut")) },
+      { id: 34, name: "Juego de cuerdas Charango D'Addario J93", cat: "Cuerdas", badge: "Pro", price: 55, desc: "10 cuerdas de nylon negro rectificado de precisión, afinación tradicional andina.", imgs: makeImgs(v => drawStringsPack("#3b82f6", v, "Charango J93", "Charango 10 cuerdas · Nylon negro · Precisión")) },
+      { id: 35, name: "Cuerdas Charango Medina Artigas nylon", cat: "Cuerdas", badge: "Stock disponible", price: 40, desc: "Juego completo de nylon cristal con excelente brillo y afinación estable.", imgs: makeImgs(v => drawStringsPack("#e07c55", v, "Medina Artigas", "Charango 10 cuerdas · Nylon cristal")) },
+      { id: 36, name: "Juego de cuerdas Ronroco profesional", cat: "Cuerdas", badge: "Pro", price: 65, desc: "Set reforzado con bordones entorchados en plata para profundidad en el ronroco.", imgs: makeImgs(v => drawStringsPack("#b09468", v, "Ronroco Pro", "Ronroco 10 cuerdas · Bordones en plata")) },
+      { id: 37, name: "Cuerdas Bajo eléctrico Ernie Ball Hybrid", cat: "Cuerdas", badge: "Pro", price: 115, desc: "Calibre .045-.105 para bajo de 4 cuerdas. Graves contundentes y ataque definido.", imgs: makeImgs(v => drawStringsPack("#e87c35", v, "Ernie Ball Bajo", "Bajo 4 cuerdas · Calibre .045-.105 · Níquel")) },
+
+      // 5 EQUIPOS DE AUDIO Y MICRÓFONOS
+      { id: 38, name: "Parlante activo amplificado JBL 15\"", cat: "Audio y Micrófonos", badge: "Más vendido", price: 1890, desc: "Alta potencia y claridad con DSP integrado, Bluetooth y doble entrada combo XLR/TRS.", imgs: makeImgs(v => drawAudio("speaker", "#3b82f6", v, "JBL Activo 15\"", "Parlante 15\" · DSP integrado · Bluetooth · XLR")) },
+      { id: 39, name: "Micrófono dinámico Shure SM58", cat: "Audio y Micrófonos", badge: "Pro", price: 460, desc: "El estándar mundial de los escenarios para voces: sonido limpio y construcción indestructible.", imgs: makeImgs(v => drawAudio("mic", "#93c5fd", v, "Shure SM58", "Dinámico cardioide · Vocal profesional · XLR")) },
+      { id: 40, name: "Set de 2 micrófonos inalámbricos UHF", cat: "Audio y Micrófonos", badge: "Más vendido", price: 490, desc: "Dos micrófonos de mano profesionales con receptor UHF de largo alcance sin interferencias.", imgs: makeImgs(v => drawAudio("mic", "#34d399", v, "Set Inalámbrico UHF", "2 micrófonos · Receptor UHF · Largo alcance")) },
+      { id: 41, name: "Mezcladora de audio de 8 canales con FX", cat: "Audio y Micrófonos", badge: "Pro", price: 890, desc: "Ecualizador por canal, phantom power +48V, efectos digitales y puerto USB para grabación.", imgs: makeImgs(v => drawAudio("mixer", "#3b82f6", v, "Mezcladora 8 Ch FX", "8 canales · +48V Phantom · Efectos DSP · USB")) },
+      { id: 42, name: "Monitor de estudio activo KRK 5\"", cat: "Audio y Micrófonos", badge: "Pro", price: 820, desc: "Respuesta plana y precisa con woofer de aramida y ecualizador acústico DSP.", imgs: makeImgs(v => drawAudio("monitor", "#93c5fd", v, "Monitor KRK 5\"", "Activo 5\" · Woofer aramida · Respuesta plana")) }
+    ];
+
+    // Fotografías de referencia con fallback SVG automático
+    const PRODUCT_PHOTOS = {
+      "1": "https://usa.yamaha.com/files/f310_nt_a_0001_f_1_7e8d4160a7987122c06ed8bbe5c4feef.jpg?imhei=1600&impolicy=resize&imwid=1600",
+      "2": "https://my.yamaha.com/en/files/guitarBanner_tcm147-2932761.png",
+      "3": "https://images.squarespace-cdn.com/content/v1/670685c475a1ea22e0a3215c/618ceb97-9fb4-4a95-8152-deb50e3e92ff/IMG_3864.JPG",
+      "4": "https://fastly.rentio.jp/storage/t81jlbk9socenpwwo3kjykfv2ece?canvas=1%3A1&dpr=2&fit=bounds&height=369&quality=80&width=369",
+      "5": "https://images.squarespace-cdn.com/content/v1/670685c475a1ea22e0a3215c/618ceb97-9fb4-4a95-8152-deb50e3e92ff/IMG_3864.JPG",
+      "6": "https://precious.ismcdn.jp/mwimgs/7/0/1200w/img_706d86e60eeaec7d458caa47eb9dc35397497.jpg",
+      "7": "https://precious.ismcdn.jp/mwimgs/7/0/1200w/img_706d86e60eeaec7d458caa47eb9dc35397497.jpg",
+      "8": "https://www.guitar.co.uk/media/catalog/product/g/r/grg170dxbkn-pack-marshall.jpg",
+      "9": "https://files2.soniccdn.com/images/articles/amp/11857.jpg",
+      "10": "https://my.yamaha.com/en/files/guitarBanner_tcm147-2932761.png",
+      "11": "https://images.squarespace-cdn.com/content/v1/670685c475a1ea22e0a3215c/618ceb97-9fb4-4a95-8152-deb50e3e92ff/IMG_3864.JPG",
+      "12": "https://my.yamaha.com/en/files/guitarBanner_tcm147-2932761.png",
+      "13": "https://www.altomusic.com/cdn/shop/files/guclcor-03915_product_photo_up100_ukulele_pack_front_copy.jpg?v=1692030386&width=1200",
+      "14": "https://mannsmusic.2dimg.com/1/1_d3fe8f8552.jpg",
+      "15": "https://mannsmusic.2dimg.com/1/1_d3fe8f8552.jpg",
+      "16": "https://rajmusical.com/ekart/images/29205146Mahalo%20MJ4VTVNA%20Bariton%20Ukulele_1.jpg",
+      "17": "https://rajmusical.com/ekart/images/29205146Mahalo%20MJ4VTVNA%20Bariton%20Ukulele_1.jpg",
+      "18": "https://i.etsystatic.com/55026808/r/il/a2cea4/8028398743/il_1080xN.8028398743_p8im.jpg",
+      "19": "https://www.sayapercussion.shop/media/original/43594-JKYW3406.jpeg",
+      "20": "https://i.etsystatic.com/55026808/r/il/a2cea4/8028398743/il_1080xN.8028398743_p8im.jpg",
+      "21": "https://www.sayapercussion.shop/media/original/43594-JKYW3406.jpeg",
+      "22": "https://casamusicalstrauss.com.pe/cdn/shop/products/IMG_7_f38d328d-d05d-4596-886d-a7fda52d8d5a.png?v=1657324224&width=1200",
+      "23": "https://static.wixstatic.com/media/ecdbc5_9e340be6cd184ce5b56f15ac59016035~mv2.png/v1/fill/w_980%2Ch_653%2Cal_c%2Cq_90%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/ecdbc5_9e340be6cd184ce5b56f15ac59016035~mv2.png",
+      "24": "https://static.wixstatic.com/media/ecdbc5_9e340be6cd184ce5b56f15ac59016035~mv2.png/v1/fill/w_980%2Ch_653%2Cal_c%2Cq_90%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/ecdbc5_9e340be6cd184ce5b56f15ac59016035~mv2.png",
+      "25": "https://static.wixstatic.com/media/ecdbc5_9e340be6cd184ce5b56f15ac59016035~mv2.png/v1/fill/w_980%2Ch_653%2Cal_c%2Cq_90%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/ecdbc5_9e340be6cd184ce5b56f15ac59016035~mv2.png",
+      "26": "https://www.musicland.gr/images/products/original/6342b2e809f03elixir12002nanoweb-superlig.jpg",
+      "27": "https://www.musicland.gr/images/products/original/6342b2e809f03elixir12002nanoweb-superlig.jpg",
+      "28": "https://guitarparadise.com.au/cdn/shop/files/Elixir8020BronzeNanowebLight12-536-StringAcousticGuitarStrings..jpg?v=1768793848&width=1000",
+      "29": "https://static.wixstatic.com/media/ecdbc5_9e340be6cd184ce5b56f15ac59016035~mv2.png/v1/fill/w_980%2Ch_653%2Cal_c%2Cq_90%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/ecdbc5_9e340be6cd184ce5b56f15ac59016035~mv2.png",
+      "30": "https://static.wixstatic.com/media/ecdbc5_9e340be6cd184ce5b56f15ac59016035~mv2.png/v1/fill/w_980%2Ch_653%2Cal_c%2Cq_90%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/ecdbc5_9e340be6cd184ce5b56f15ac59016035~mv2.png",
+      "31": "https://mannsmusic.2dimg.com/1/1_d3fe8f8552.jpg",
+      "32": "https://mannsmusic.2dimg.com/1/1_d3fe8f8552.jpg",
+      "33": "https://rajmusical.com/ekart/images/29205146Mahalo%20MJ4VTVNA%20Bariton%20Ukulele_1.jpg",
+      "34": "https://www.sayapercussion.shop/media/original/43594-JKYW3406.jpeg",
+      "35": "https://www.sayapercussion.shop/media/original/43594-JKYW3406.jpeg",
+      "36": "https://www.sayapercussion.shop/media/original/43594-JKYW3406.jpeg",
+      "37": "https://www.musicland.gr/images/products/original/6342b2e809f03elixir12002nanoweb-superlig.jpg",
+      "38": "https://musikcentralen.se/content/images/thumbs/0008996_pa-paket-standard-hyreskostnaddygn.png",
+      "39": "https://musikcentralen.se/content/images/thumbs/0008996_pa-paket-standard-hyreskostnaddygn.png",
+      "40": "https://musikcentralen.se/content/images/thumbs/0008996_pa-paket-standard-hyreskostnaddygn.png",
+      "41": "https://musikcentralen.se/content/images/thumbs/0008996_pa-paket-standard-hyreskostnaddygn.png",
+      "42": "https://musikcentralen.se/content/images/thumbs/0008996_pa-paket-standard-hyreskostnaddygn.png"
+    };
+    PRODUCTS.forEach(p => {
+      p.fallback = p.imgs[0];
+      if (PRODUCT_PHOTOS[p.id]) p.imgs = [PRODUCT_PHOTOS[p.id], p.fallback];
+    });
+
+    const CATS = ["Todos", "Guitarras", "Ukeleles", "Charangos", "Cuerdas", "Audio y Micrófonos"];
+    const $ = s => document.querySelector(s);
+    const fmt = n => "S/ " + n.toLocaleString("es-PE");
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+    /* =========================================================================
+       ESTADO GLOBAL (CARRITO, CUENTA DE USUARIO, HISTORIAL, SUGERENCIAS)
+       ========================================================================= */
+    const readLS = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || JSON.stringify(d)); } catch (e) { return d; } };
+    const writeLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+
+    let cart = readLS("alliege-cart", []);
+    let users = readLS("alliege-users", []);
+    let sessionEmail = localStorage.getItem("alliege-session") || null;
+    let feedbackList = readLS("alliege-feedback", []);
+    let filter = "Todos";
+    let activeQvId = null, qvIndex = 0, qvQty = 1;
+
+    const getUser = () => sessionEmail ? users.find(u => u.email.toLowerCase() === sessionEmail.toLowerCase()) || null : null;
+    const saveCart = () => writeLS("alliege-cart", cart);
+    const saveUsers = () => writeLS("alliege-users", users);
+    const prod = id => PRODUCTS.find(p => p.id == id);
+    const total = () => cart.reduce((a, i) => a + i.qty * (prod(i.id)?.price || 0), 0);
+
+    function syncAccountUI() {
+      const u = getUser();
+      const shortName = u ? u.name.trim().split(" ")[0] : "Ingresar";
+      $("#accountLabel").textContent = shortName;
+      $("#mobAccountLabel").textContent = u ? `Mi cuenta (${shortName})` : "Mi cuenta / Ingresar";
+      if (u && !$("#fbName").value) $("#fbName").value = u.name;
+      if (u && !$("#fbContact").value) $("#fbContact").value = u.cel || u.email;
+    }
+
+    function badgeHTML(label) {
+      if (!label) return "";
+      const isHot = label === "Más vendido";
+      const style = isHot
+        ? "background:linear-gradient(135deg,#2563eb,#93c5fd);color:#0a0e1a;"
+        : "background:rgba(17,24,39,0.85);color:#93c5fd;border:1px solid rgba(147,197,253,0.45);";
+      return `<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold tracking-wide backdrop-blur-sm" style="${style}">${esc(label)}</span>`;
+    }
+
+    function renderHeroShowcase() {
+      const featured = PRODUCTS[0];
+      $("#heroShowcase").innerHTML = `
+        <div class="relative aspect-[4/3]">
+          <img src="${featured.imgs[0]}" alt="${esc(featured.name)}" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='${featured.fallback}'">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0a0e1a]/90 via-transparent to-transparent"></div>
+          <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-[0.2em] gold">Destacado en tienda</span>
+              <p class="brand text-xl font-extrabold text-white mt-0.5">${esc(featured.name)}</p>
+              <p class="text-sm font-bold gold-2 mt-0.5">${fmt(featured.price)}</p>
+            </div>
+            <button type="button" class="btn-gold px-4 py-2.5 rounded-xl text-xs shrink-0" data-qv="1">Ver producto</button>
+          </div>
+        </div>`;
+    }
+
+    function renderFilters() {
+      $("#filters").innerHTML = CATS.map(c =>
+        `<button type="button" class="chip ${c === filter ? "active" : ""}" data-cat="${c}">${c}</button>`
+      ).join("");
+    }
+
+    function renderGrid() {
+      const q = $("#search").value.trim().toLowerCase();
+      const s = $("#sort").value;
+      let list = PRODUCTS.filter(p =>
+        (filter === "Todos" || p.cat === filter) &&
+        (!q || (p.name + " " + p.desc + " " + p.cat).toLowerCase().includes(q))
+      );
+      if (s) list.sort((a, b) => s === "asc" ? a.price - b.price : b.price - a.price);
+
+      $("#resultCount").textContent = `${list.length} ${list.length === 1 ? "producto encontrado" : "productos encontrados"}`;
+
+      $("#grid").innerHTML = list.length ? list.map(p => `
+        <article class="card group">
+          <div class="thumb" data-qv="${p.id}" role="button" tabindex="0" aria-label="Ver detalles de ${esc(p.name)}">
+            <img src="${p.imgs[0]}" alt="${esc(p.name)}" loading="lazy" onerror="this.onerror=null;this.src='${p.fallback}'">
+            <div class="absolute top-3 left-3">${badgeHTML(p.badge)}</div>
+          </div>
+          <div class="p-5 sm:p-6 flex flex-col flex-1">
+            <p class="text-[11px] font-extrabold uppercase tracking-[0.14em] gold">${esc(p.cat)}</p>
+            <h3 class="text-lg font-extrabold mt-1 leading-snug cursor-pointer hover:text-[#93c5fd] transition" data-qv="${p.id}">${esc(p.name)}</h3>
+            <p class="text-sm mt-2 flex-1 muted leading-relaxed">${esc(p.desc)}</p>
+            <div class="flex items-center justify-between mt-5 pt-4 border-t gap-3" style="border-color:#1e2a45">
+              <div>
+                <span class="block text-[10px] uppercase tracking-wider muted font-bold">Precio</span>
+                <span class="text-xl font-extrabold">${fmt(p.price)}</span>
+              </div>
+              <button type="button" class="btn-gold px-4 py-2.5 rounded-xl text-sm shrink-0" data-add="${p.id}">Agregar</button>
+            </div>
+          </div>
+        </article>
+      `).join("") : `
+        <div class="col-span-full py-16 text-center rounded-2xl border" style="background:#111827;border-color:#1e2a45">
+          <p class="text-lg font-bold">No encontramos productos con esa búsqueda.</p>
+          <button type="button" class="btn-line px-5 py-2.5 rounded-xl text-sm mt-5" onclick="resetSearch()">Ver todo el catálogo</button>
+        </div>`;
+    }
+
+    function resetSearch() { $("#search").value = ""; $("#sort").value = ""; setFilter("Todos"); }
+    window.resetSearch = resetSearch;
+
+    function renderCart() {
+      const n = cart.reduce((a, i) => a + i.qty, 0);
+      $("#cartCount").textContent = n;
+      $("#cartSubInfo").textContent = `${n} ${n === 1 ? "producto seleccionado" : "productos seleccionados"}`;
+      $("#cartTotal").textContent = fmt(total());
+      $("#checkoutBtn").disabled = $("#waBtn").disabled = !cart.length;
+
+      $("#cartItems").innerHTML = cart.length ? cart.map(i => {
+        const p = prod(i.id);
+        if (!p) return "";
+        return `
+          <div class="flex gap-3.5 items-center p-3 rounded-xl border" style="background:#1a2235;border-color:#1e2a45">
+            <div class="w-16 h-16 rounded-lg overflow-hidden shrink-0" style="background:#f7f9fc">
+              <img src="${p.imgs[0]}" alt="${esc(p.name)}" class="w-full h-full object-contain p-1" onerror="this.onerror=null;this.src='${p.fallback}'">
+            </div>
+            <div class="flex-1 min-w-0">
+              <p class="font-bold text-sm leading-tight truncate">${esc(p.name)}</p>
+              <p class="text-sm font-extrabold gold mt-0.5">${fmt(p.price)}</p>
+              <div class="flex items-center gap-2 mt-2">
+                <button type="button" class="w-7 h-7 rounded-lg border font-bold" style="border-color:#1e2a45;background:#0a0e1a" data-dec="${p.id}">−</button>
+                <span class="w-6 text-center text-sm font-bold">${i.qty}</span>
+                <button type="button" class="w-7 h-7 rounded-lg border font-bold" style="border-color:#1e2a45;background:#0a0e1a" data-inc="${p.id}">+</button>
+              </div>
+            </div>
+            <button type="button" class="p-1.5 rounded-lg text-[#f87171] hover:bg-white/10" data-del="${p.id}" aria-label="Eliminar ${esc(p.name)}">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+            </button>
+          </div>`;
+      }).join("") : `<div class="text-center py-12 muted text-sm">Tu carrito está vacío.</div>`;
+    }
+
+    function setFilter(c) { filter = c; renderFilters(); renderGrid(); }
+
+    function addToCart(id, qty = 1) {
+      const p = prod(id);
+      if (!p) return;
+      const ex = cart.find(i => i.id == id);
+      if (ex) ex.qty += qty; else cart.push({ id: Number(id), qty });
+      saveCart(); renderCart(); bumpCart(); showToast(`Agregado: ${p.name}`);
+    }
+
+    function bumpCart() {
+      const el = $("#cartCount");
+      el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump");
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2400);
+    }
+
+    /* =========================================================================
+       MODALES: CUENTA DE USUARIO, VISTA RÁPIDA, CARRITO, CHECKOUT
+       ========================================================================= */
+    function openAccount() {
+      closeMenu();
+      const u = getUser();
+      if (u) {
+        $("#accTitle").textContent = "Mi cuenta";
+        $("#accSub").textContent = "Administra tus datos y revisa tus compras";
+        $("#accAuthView").classList.add("hidden");
+        $("#accProfileView").classList.remove("hidden");
+        $("#profGreeting").textContent = u.name;
+        $("#pName").value = u.name;
+        $("#pDni").value = u.dni;
+        $("#pCel").value = u.cel;
+        $("#pEmail").value = u.email;
+        renderOrderHistory(u);
+      } else {
+        $("#accTitle").textContent = "Bienvenido a Alliege Sound";
+        $("#accSub").textContent = "Inicia sesión o crea tu cuenta para comprar más rápido";
+        $("#accProfileView").classList.add("hidden");
+        $("#accAuthView").classList.remove("hidden");
+        $("#loginGlobalErr").textContent = "";
+        $("#regGlobalErr").textContent = "";
+      }
+      $("#ovAcc").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+    function closeAccount() { $("#ovAcc").classList.remove("open"); document.body.style.overflow = ""; }
+
+    function renderOrderHistory(u) {
+      const list = u.orders || [];
+      if (!list.length) {
+        $("#orderHistory").innerHTML = `<div class="p-4 rounded-xl border text-sm muted text-center" style="background:#0a0e1a;border-color:#1e2a45">Aún no tienes pedidos registrados en tu cuenta.</div>`;
+        return;
+      }
+      $("#orderHistory").innerHTML = list.map((o, idx) => `
+        <div class="p-4 rounded-xl border space-y-2.5" style="background:#0a0e1a;border-color:#1e2a45">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-extrabold gold text-sm">${esc(o.id)}</span>
+            <span class="text-xs muted">${esc(o.date)} · <strong class="text-[#f0f4ff]">${fmt(o.total)}</strong></span>
+          </div>
+          <p class="text-xs muted leading-relaxed">${o.items.map(it => `${esc(it.name)} × ${it.qty}`).join(" · ")}</p>
+          <button type="button" class="btn-line px-4 py-1.5 text-xs" data-reorder="${idx}">Volver a comprar</button>
+        </div>
+      `).join("");
+    }
+
+    function openQuickView(id) {
+      const p = prod(id); if (!p) return;
+      activeQvId = id; qvIndex = 0; qvQty = 1;
+      $("#qvCat").textContent = p.cat;
+      $("#qvName").textContent = p.name;
+      $("#qvBadgeWrap").innerHTML = badgeHTML(p.badge);
+      $("#qvDesc").textContent = p.desc;
+      $("#qvPrice").textContent = fmt(p.price);
+      $("#qvQtyVal").textContent = qvQty;
+      renderQv();
+      $("#ovQv").classList.add("open"); document.body.style.overflow = "hidden";
+    }
+    function renderQv() {
+      const p = prod(activeQvId); if (!p) return;
+      const img = p.imgs[qvIndex] || p.fallback;
+      $("#qvMedia").innerHTML = `<img src="${img}" alt="${esc(p.name)}" style="width:100%;height:100%;object-fit:contain" onerror="this.onerror=null;this.src='${p.fallback}'">`;
+      $("#qvCounter").textContent = `${qvIndex + 1} / ${p.imgs.length}`;
+      $("#qvViewLabel").textContent = VIEW_LABELS[qvIndex] || "Vista";
+      $("#qvThumbs").innerHTML = p.imgs.map((src, i) =>
+        `<button type="button" class="rounded-lg overflow-hidden border-2 ${i === qvIndex ? "border-[#3b82f6]" : "border-transparent"}" data-qv-thumb="${i}" style="background:#f7f9fc">
+          <img src="${src}" alt="Vista ${i+1}" style="width:100%;aspect-ratio:4/3;object-fit:contain;padding:5px" onerror="this.onerror=null;this.src='${p.fallback}'">
+        </button>`
+      ).join("");
+      $("#qvPrev").style.display = p.imgs.length > 1 ? "" : "none";
+      $("#qvNext").style.display = p.imgs.length > 1 ? "" : "none";
+    }
+    function closeQuickView() { $("#ovQv").classList.remove("open"); document.body.style.overflow = ""; }
+
+    function openCart() { $("#ovCart").classList.add("open"); $("#drawer").classList.add("open"); document.body.style.overflow = "hidden"; }
+    function closeCart() { $("#ovCart").classList.remove("open"); $("#drawer").classList.remove("open"); document.body.style.overflow = ""; }
+    function openMenu() { $("#ovMenu").classList.add("open"); $("#mobileNav").classList.add("open"); document.body.style.overflow = "hidden"; }
+    function closeMenu() { $("#ovMenu").classList.remove("open"); $("#mobileNav").classList.remove("open"); document.body.style.overflow = ""; }
+
+    function openCheckout() {
+      if (!cart.length) return;
+      closeCart();
+      // Autocompletar si inició sesión
+      const u = getUser();
+      if (u) {
+        $("#nombre").value = u.name || "";
+        $("#dni").value = u.dni || "";
+        $("#cel").value = u.cel || "";
+        $("#email").value = u.email || "";
+      }
+      renderSummary();
+      $("#coForm").classList.remove("hidden");
+      $("#done").classList.add("hidden");
+      $("#ovCo").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+    function closeCheckout() { $("#ovCo").classList.remove("open"); document.body.style.overflow = ""; }
+
+    function renderSummary() {
+      const items = cart.map(i => {
+        const p = prod(i.id);
+        return `<div class="flex justify-between gap-3"><span class="muted">${esc(p.name)} × ${i.qty}</span><span class="font-bold">${fmt(p.price * i.qty)}</span></div>`;
+      }).join("");
+      $("#sumItems").innerHTML = items || `<p class="muted">Carrito vacío</p>`;
+      $("#sumSub").textContent = fmt(total());
+      $("#sumTotal").textContent = fmt(total());
+    }
+
+    // Validaciones
+    function setErr(id, msg) {
+      const el = $(`#${id}`); if (!el) return;
+      el.classList.toggle("bad", !!msg);
+      const p = el.closest("div")?.querySelector(".err");
+      if (p) p.textContent = msg || "";
+    }
+
+    function luhn(num) {
+      let sum = 0, alt = false;
+      for (let i = num.length - 1; i >= 0; i--) {
+        let n = parseInt(num[i], 10);
+        if (alt) { n *= 2; if (n > 9) n -= 9; }
+        sum += n; alt = !alt;
+      }
+      return sum % 10 === 0;
+    }
+
+    function validateForm() {
+      let ok = true;
+      if ($("#nombre").value.trim().length < 3) { setErr("nombre", "Ingresa tu nombre completo."); ok = false; } else setErr("nombre", "");
+      if (!/^\d{8}$/.test($("#dni").value.trim())) { setErr("dni", "DNI de 8 dígitos."); ok = false; } else setErr("dni", "");
+      if (!/^9\d{8}$/.test($("#cel").value.trim().replace(/\s/g, ""))) { setErr("cel", "Celular de 9 dígitos empezando en 9."); ok = false; } else setErr("cel", "");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("#email").value.trim())) { setErr("email", "Correo inválido."); ok = false; } else setErr("email", "");
+
+      if (document.querySelector('input[name="ent"]:checked')?.value === "envio") {
+        if (!$("#prov").value) { setErr("prov", "Selecciona provincia."); ok = false; } else setErr("prov", "");
+        if (!$("#dist").value.trim()) { setErr("dist", "Ingresa distrito."); ok = false; } else setErr("dist", "");
+        if (!$("#dir").value.trim()) { setErr("dir", "Ingresa dirección o agencia."); ok = false; } else setErr("dir", "");
+      }
+      if (document.querySelector('input[name="pago"]:checked')?.value === "tarjeta") {
+        const num = $("#cnum").value.replace(/\s/g, "");
+        if (!/^\d{16}$/.test(num) || !luhn(num)) { setErr("cnum", "Número de tarjeta inválido."); ok = false; } else setErr("cnum", "");
+        if ($("#cname").value.trim().length < 3) { setErr("cname", "Nombre requerido."); ok = false; } else setErr("cname", "");
+        if (!/^\d{2}\/\d{2}$/.test($("#cexp").value.trim())) { setErr("cexp", "Formato MM/AA."); ok = false; } else setErr("cexp", "");
+        if (!/^\d{3,4}$/.test($("#ccvv").value.trim())) { setErr("ccvv", "CVV inválido."); ok = false; } else setErr("ccvv", "");
+      }
+      return ok;
+    }
+
+    /* =========================================================================
+       EVENTOS GENERALES
+       ========================================================================= */
+    document.addEventListener("click", e => {
+      const qv = e.target.closest("[data-qv]"); if (qv) { openQuickView(qv.dataset.qv); return; }
+      const add = e.target.closest("[data-add]"); if (add) { addToCart(add.dataset.add); return; }
+      const cat = e.target.closest("[data-cat]"); if (cat) { setFilter(cat.dataset.cat); return; }
+      const dec = e.target.closest("[data-dec]");
+      if (dec) { const it = cart.find(i => i.id == dec.dataset.dec); if (it) { it.qty = Math.max(1, it.qty - 1); saveCart(); renderCart(); } return; }
+      const inc = e.target.closest("[data-inc]");
+      if (inc) { const it = cart.find(i => i.id == inc.dataset.inc); if (it) { it.qty++; saveCart(); renderCart(); } return; }
+      const del = e.target.closest("[data-del]");
+      if (del) { cart = cart.filter(i => i.id != del.dataset.del); saveCart(); renderCart(); return; }
+      const thumb = e.target.closest("[data-qv-thumb]");
+      if (thumb) { qvIndex = Number(thumb.dataset.qvThumb); renderQv(); return; }
+      const reorder = e.target.closest("[data-reorder]");
+      if (reorder) {
+        const u = getUser();
+        const order = u?.orders?.[Number(reorder.dataset.reorder)];
+        if (order) {
+          order.items.forEach(it => addToCart(it.id, it.qty));
+          closeAccount(); openCart();
+          showToast("Productos agregados para volver a comprar");
+        }
+      }
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") { closeQuickView(); closeCart(); closeMenu(); closeCheckout(); closeAccount(); }
+      if (e.key === "ArrowLeft" && $("#ovQv").classList.contains("open")) {
+        const p = prod(activeQvId); if (p && p.imgs.length > 1) { qvIndex = (qvIndex - 1 + p.imgs.length) % p.imgs.length; renderQv(); }
+      }
+      if (e.key === "ArrowRight" && $("#ovQv").classList.contains("open")) {
+        const p = prod(activeQvId); if (p && p.imgs.length > 1) { qvIndex = (qvIndex + 1) % p.imgs.length; renderQv(); }
+      }
+    });
+
+    $("#menuBtn").addEventListener("click", openMenu);
+    $("#closeMenu").addEventListener("click", closeMenu);
+    $("#ovMenu").addEventListener("click", closeMenu);
+    $("#cartBtn").addEventListener("click", openCart);
+    $("#closeCart").addEventListener("click", closeCart);
+    $("#ovCart").addEventListener("click", closeCart);
+    $("#accountBtn").addEventListener("click", openAccount);
+    $("#mobAccountBtn").addEventListener("click", openAccount);
+    $("#closeAcc").addEventListener("click", closeAccount);
+    $("#ovAcc").addEventListener("click", e => { if (e.target === $("#ovAcc")) closeAccount(); });
+    $("#closeQv").addEventListener("click", closeQuickView);
+    $("#ovQv").addEventListener("click", e => { if (e.target === $("#ovQv")) closeQuickView(); });
+    $("#closeCo").addEventListener("click", closeCheckout);
+    $("#ovCo").addEventListener("click", e => { if (e.target === $("#ovCo")) closeCheckout(); });
+
+    // Tabs Auth
+    $("#tabLogin").addEventListener("click", () => {
+      $("#tabLogin").classList.add("active"); $("#tabRegister").classList.remove("active");
+      $("#loginForm").classList.remove("hidden"); $("#regForm").classList.add("hidden");
+    });
+    $("#tabRegister").addEventListener("click", () => {
+      $("#tabRegister").classList.add("active"); $("#tabLogin").classList.remove("active");
+      $("#regForm").classList.remove("hidden"); $("#loginForm").classList.add("hidden");
+    });
+
+    // Registro
+    $("#regForm").addEventListener("submit", e => {
+      e.preventDefault();
+      let ok = true;
+      const name = $("#rName").value.trim();
+      const dni = $("#rDni").value.trim();
+      const cel = $("#rCel").value.trim();
+      const email = $("#rEmail").value.trim().toLowerCase();
+      const pass = $("#rPass").value;
+      if (name.length < 3) { setErr("rName", "Ingresa tu nombre completo."); ok = false; } else setErr("rName", "");
+      if (!/^\d{8}$/.test(dni)) { setErr("rDni", "DNI de 8 dígitos."); ok = false; } else setErr("rDni", "");
+      if (!/^9\d{8}$/.test(cel)) { setErr("rCel", "9 dígitos empezando en 9."); ok = false; } else setErr("rCel", "");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setErr("rEmail", "Correo inválido."); ok = false; } else setErr("rEmail", "");
+      if (pass.length < 6) { setErr("rPass", "Mínimo 6 caracteres."); ok = false; } else setErr("rPass", "");
+      if (!ok) return;
+      if (users.some(u => u.email.toLowerCase() === email)) {
+        $("#regGlobalErr").textContent = "Ya existe una cuenta registrada con este correo.";
+        return;
+      }
+      users.push({ name, dni, cel, email, pass, orders: [] });
+      saveUsers();
+      sessionEmail = email;
+      localStorage.setItem("alliege-session", sessionEmail);
+      syncAccountUI();
+      showToast(`¡Bienvenido, ${name.split(" ")[0]}!`);
+      openAccount();
+    });
+
+    // Login
+    $("#loginForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const email = $("#lEmail").value.trim().toLowerCase();
+      const pass = $("#lPass").value;
+      const u = users.find(x => x.email.toLowerCase() === email && x.pass === pass);
+      if (!u) { $("#loginGlobalErr").textContent = "Correo o contraseña incorrectos."; return; }
+      sessionEmail = u.email;
+      localStorage.setItem("alliege-session", sessionEmail);
+      syncAccountUI();
+      showToast(`Hola de nuevo, ${u.name.split(" ")[0]}`);
+      openAccount();
+    });
+
+    // Guardar perfil
+    $("#profForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const u = getUser(); if (!u) return;
+      const name = $("#pName").value.trim(), dni = $("#pDni").value.trim(), cel = $("#pCel").value.trim();
+      let ok = true;
+      if (name.length < 3) { setErr("pName", "Nombre inválido."); ok = false; } else setErr("pName", "");
+      if (!/^\d{8}$/.test(dni)) { setErr("pDni", "8 dígitos."); ok = false; } else setErr("pDni", "");
+      if (!/^9\d{8}$/.test(cel)) { setErr("pCel", "9 dígitos empezando en 9."); ok = false; } else setErr("pCel", "");
+      if (!ok) return;
+      u.name = name; u.dni = dni; u.cel = cel;
+      saveUsers(); syncAccountUI();
+      $("#profGreeting").textContent = u.name;
+      showToast("Datos actualizados correctamente");
+    });
+
+    // Logout
+    $("#logoutBtn").addEventListener("click", () => {
+      sessionEmail = null;
+      localStorage.removeItem("alliege-session");
+      syncAccountUI();
+      closeAccount();
+      showToast("Sesión cerrada");
+    });
+
+    // Vista rápida & carrito
+    $("#qvPrev").addEventListener("click", () => { const p = prod(activeQvId); if (p && p.imgs.length > 1) { qvIndex = (qvIndex - 1 + p.imgs.length) % p.imgs.length; renderQv(); } });
+    $("#qvNext").addEventListener("click", () => { const p = prod(activeQvId); if (p && p.imgs.length > 1) { qvIndex = (qvIndex + 1) % p.imgs.length; renderQv(); } });
+    $("#qvQtyDec").addEventListener("click", () => { qvQty = Math.max(1, qvQty - 1); $("#qvQtyVal").textContent = qvQty; });
+    $("#qvQtyInc").addEventListener("click", () => { qvQty++; $("#qvQtyVal").textContent = qvQty; });
+    $("#qvAdd").addEventListener("click", () => { addToCart(activeQvId, qvQty); closeQuickView(); openCart(); });
+
+    $("#search").addEventListener("input", renderGrid);
+    $("#sort").addEventListener("change", renderGrid);
+    $("#checkoutBtn").addEventListener("click", openCheckout);
+    $("#clearBtn").addEventListener("click", () => { cart = []; saveCart(); renderCart(); showToast("Carrito vaciado"); });
+
+    $("#waBtn").addEventListener("click", () => {
+      if (!cart.length) return;
+      let msg = "Hola Alliege Sound, quiero hacer este pedido:%0A";
+      cart.forEach(i => { const p = prod(i.id); msg += `• ${p.name} x${i.qty} — ${fmt(p.price * i.qty)}%0A`; });
+      msg += `%0ATotal: ${fmt(total())}%0A`;
+      window.open(`https://wa.me/${WA}?text=${msg}`, "_blank");
+    });
+
+    document.querySelectorAll('input[name="ent"]').forEach(r => r.addEventListener("change", () => {
+      $("#envBox").classList.toggle("hidden", document.querySelector('input[name="ent"]:checked')?.value !== "envio");
+    }));
+    document.querySelectorAll('input[name="pago"]').forEach(r => r.addEventListener("change", () => {
+      $("#cardBox").classList.toggle("hidden", document.querySelector('input[name="pago"]:checked')?.value !== "tarjeta");
+    }));
+
+    $("#cnum").addEventListener("input", e => { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 16).replace(/(\d{4})(?=\d)/g, "$1 "); });
+    $("#cexp").addEventListener("input", e => { let v = e.target.value.replace(/\D/g, "").slice(0, 4); if (v.length >= 3) v = v.slice(0, 2) + "/" + v.slice(2); e.target.value = v; });
+
+    $("#coForm").addEventListener("submit", e => {
+      e.preventDefault();
+      if (!validateForm()) return;
+      const orderId = "ALL-" + Date.now().toString().slice(-6);
+      const orderTotal = total();
+      const orderItems = cart.map(i => { const p = prod(i.id); return { id: i.id, name: p.name, qty: i.qty, price: p.price }; });
+
+      // Guardar en historial del usuario si inició sesión
+      const u = getUser();
+      if (u) {
+        u.orders = u.orders || [];
+        u.orders.unshift({ id: orderId, date: new Date().toLocaleDateString("es-PE"), total: orderTotal, items: orderItems });
+        saveUsers();
+      }
+
+      $("#orderId").textContent = orderId;
+      let msg = `Hola Alliege Sound, confirmo mi pedido ${orderId}:%0A`;
+      orderItems.forEach(it => { msg += `• ${it.name} x${it.qty} — ${fmt(it.price * it.qty)}%0A`; });
+      msg += `%0ATotal: ${fmt(orderTotal)}%0ANombre: ${$("#nombre").value.trim()}%0ADNI: ${$("#dni").value.trim()}%0ACelular: ${$("#cel").value.trim()}%0A`;
+      msg += document.querySelector('input[name="ent"]:checked')?.value === "envio"
+        ? `Envío a: ${$("#prov").value}, ${$("#dist").value}, ${$("#dir").value}%0A`
+        : `Recojo en tienda%0A`;
+      $("#doneWa").href = `https://wa.me/${WA}?text=${msg}`;
+      $("#coForm").classList.add("hidden");
+      $("#done").classList.remove("hidden");
+      cart = []; saveCart(); renderCart();
+    });
+
+    $("#doneClose").addEventListener("click", () => { closeCheckout(); window.location.hash = "#catalogo"; });
+
+    // Formulario de Sugerencias, Preguntas, Dudas o Quejas
+    $("#fbForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const type = $("#fbType").value;
+      const name = $("#fbName").value.trim();
+      const contact = $("#fbContact").value.trim();
+      const msg = $("#fbMsg").value.trim();
+      let ok = true;
+      if (name.length < 2) { setErr("fbName", "Por favor ingresa tu nombre."); ok = false; } else setErr("fbName", "");
+      if (msg.length < 8) { setErr("fbMsg", "Cuéntanos un poco más (mínimo 8 caracteres)."); ok = false; } else setErr("fbMsg", "");
+      if (!ok) return;
+
+      const ticket = "TCK-" + Date.now().toString().slice(-5);
+      feedbackList.unshift({ ticket, type, name, contact, msg, date: new Date().toISOString() });
+      writeLS("alliege-feedback", feedbackList);
+
+      $("#fbTicket").textContent = ticket;
+      const waText = encodeURIComponent(`Hola Alliege Sound, envío un mensaje (${ticket}):\nTipo: ${type}\nNombre: ${name}${contact ? `\nContacto: ${contact}` : ""}\nMensaje: ${msg}`);
+      $("#fbWaLink").href = `https://wa.me/${WA}?text=${waText}`;
+      $("#fbForm").classList.add("hidden");
+      $("#fbDone").classList.remove("hidden");
+      showToast(`Ticket ${ticket} registrado`);
+    });
+
+    $("#fbResetBtn").addEventListener("click", () => {
+      $("#fbMsg").value = "";
+      $("#fbDone").classList.add("hidden");
+      $("#fbForm").classList.remove("hidden");
+    });
+
+    // Inicialización
+    $("#year").textContent = new Date().getFullYear();
+    renderHeroShowcase();
+    renderFilters();
+    renderGrid();
+    renderCart();
+    syncAccountUI();
+
+    document.querySelectorAll('a[data-f]').forEach(a => a.addEventListener("click", () => { closeMenu(); setTimeout(() => setFilter(a.dataset.f), 50); }));
+    document.querySelectorAll('.mob-link').forEach(a => a.addEventListener("click", closeMenu));
+
+    /* =========================================================================
+       ASISTENTE DE COMPRA CON IA — ALLIEGE AI (MOTOR LOCAL INTELIGENTE)
+       ========================================================================= */
+    const aiPanel = $("#aiPanel");
+    const aiMessages = $("#aiMessages");
+    const aiInput = $("#aiInput");
+    const aiWaLink = $("#aiWaLink");
+    let aiLastQuery = "";
+
+    const AI_CHIPS = [
+      { label: "🎵 ¿Qué género quieres tocar?", query: "¿Qué género musical me recomiendas según mi estilo?" },
+      { label: "🎸 ¿Qué cuerdas necesito?", query: "¿Qué tipo de cuerdas para guitarra me recomiendas?" },
+      { label: "🎤 Sonido para eventos / iglesia", query: "Necesito sonido y micrófonos para eventos o iglesia" },
+      { label: "🎁 Busco mi primer instrumento", query: "Busco mi primer instrumento para principiante" }
+    ];
+
+    function aiCardHTML(id) {
+      const p = prod(id);
+      if (!p) return "";
+      return `
+        <div class="flex items-center gap-2.5 p-2 rounded-xl border mt-2" style="background:#111827;border-color:#1e2a45">
+          <div class="w-12 h-12 rounded-lg overflow-hidden shrink-0" style="background:#f7f9fc">
+            <img src="${p.imgs[0]}" alt="${esc(p.name)}" class="w-full h-full object-contain p-0.5" onerror="this.onerror=null;this.src='${p.fallback}'">
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-xs font-extrabold leading-tight truncate text-[#f0f4ff]">${esc(p.name)}</p>
+            <p class="text-xs font-extrabold gold mt-0.5">${fmt(p.price)}</p>
+          </div>
+          <div class="flex flex-col gap-1 shrink-0">
+            <button type="button" class="btn-gold px-2.5 py-1 text-[10px]" data-add="${p.id}">Agregar</button>
+            <button type="button" class="btn-line px-2.5 py-1 text-[10px]" data-qv="${p.id}">Ver</button>
+          </div>
+        </div>`;
+    }
+
+    function aiAppendBot(html, ids = [], chips = []) {
+      const wrap = document.createElement("div");
+      wrap.className = "flex flex-col items-start max-w-[94%]";
+      const cards = ids.length ? `<div class="w-full mt-1.5">${ids.map(aiCardHTML).join("")}</div>` : "";
+      const chipRow = chips.length ? `<div class="flex flex-wrap gap-1.5 mt-2.5">${chips.map(c => `<button type="button" class="ai-chip" data-ai-q="${esc(c.query)}">${esc(c.label)}</button>`).join("")}</div>` : "";
+      wrap.innerHTML = `<div class="ai-msg-bot px-3.5 py-2.5 text-[13px] leading-relaxed w-full">${html}${cards}${chipRow}</div>`;
+      aiMessages.appendChild(wrap);
+      aiMessages.scrollTop = aiMessages.scrollHeight;
+    }
+
+    function aiAppendUser(text) {
+      const wrap = document.createElement("div");
+      wrap.className = "flex justify-end";
+      wrap.innerHTML = `<div class="ai-msg-user px-3.5 py-2 text-[13px] font-semibold max-w-[85%]">${esc(text)}</div>`;
+      aiMessages.appendChild(wrap);
+      aiMessages.scrollTop = aiMessages.scrollHeight;
+    }
+
+    function aiInit() {
+      aiMessages.innerHTML = "";
+      aiAppendBot(
+        `¡Hola! Soy <strong>Alliege AI</strong>, tu asesor musical en Huancavelica. 👋<br><br>Cuéntame <strong>qué género quieres tocar</strong>, qué <strong>cuerdas</strong> buscas, o si necesitas <strong>equipos de sonido</strong>. También puedes decirme tu presupuesto (ej. <em>"hasta S/ 600"</em>).`,
+        [],
+        AI_CHIPS
+      );
+      aiWaLink.href = `https://wa.me/${WA}?text=${encodeURIComponent("Hola Alliege Sound, estuve consultando con Alliege AI y deseo asesoría personalizada.")}`;
+    }
+
+    function aiReply(raw) {
+      const q = raw.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      aiLastQuery = raw;
+      aiWaLink.href = `https://wa.me/${WA}?text=${encodeURIComponent("Hola Alliege Sound, consulté con Alliege AI sobre: " + raw)}`;
+
+      // Detección de presupuesto en soles
+      const budgetMatch = q.match(/(?:s\/|soles?|presupuesto|hasta|menos de)\s*(\d{2,5})/);
+      if (budgetMatch) {
+        const max = parseInt(budgetMatch[1], 10);
+        const matches = PRODUCTS.filter(p => p.price <= max).sort((a, b) => b.price - a.price).slice(0, 3);
+        if (matches.length) {
+          return {
+            html: `Con un presupuesto de hasta <strong>${fmt(max)}</strong>, estas son las mejores opciones en stock de nuestro catálogo:`,
+            ids: matches.map(m => m.id),
+            chips: [
+              { label: "🎸 Ver cuerdas económicas", query: "¿Qué cuerdas me recomiendas?" },
+              { label: "🎵 Elegir por género", query: "¿Qué género musical me recomiendas según mi estilo?" }
+            ]
+          };
+        }
+      }
+
+      // Pregunta general de géneros
+      if (q.includes("genero musical") || (q.includes("que genero") && !q.includes("huayno") && !q.includes("rock") && !q.includes("balada"))) {
+        return {
+          html: `¡Excelente pregunta! ¿Qué estilo musical te gustaría tocar? Selecciona uno para darte la combinación ideal de instrumento y cuerdas:`,
+          ids: [],
+          chips: [
+            { label: "🏔️ Folclore / Huayno / Andino", query: "Quiero tocar folclore huayno andino" },
+            { label: "⚡ Rock / Metal / Alternativo", query: "Quiero tocar rock o metal" },
+            { label: "🎶 Baladas / Pop / Trova", query: "Quiero tocar baladas pop o trova" },
+            { label: "🎷 Jazz / Blues / Acústico", query: "Quiero tocar jazz o blues" }
+          ]
+        };
+      }
+
+      // Folclore / Huayno / Andino / Charango / Ronroco
+      if (/huayno|folclor|andino|charango|ronroco|tunantada|carnaval/.test(q)) {
+        return {
+          html: `Para <strong>Folclore, Huayno y música Andina</strong> necesitas agudos brillantes y buena proyección. Te recomiendo:<br>• <strong>Charango de Estudio</strong> para aprender o <strong>Naranjillo</strong> para nivel profesional.<br>• <strong>Guitarra clásica Yamaha C40</strong> o <strong>Cordoba C5</strong> (nylon).<br>• Cuerdas <strong>D'Addario EJ45</strong> o <strong>J93</strong> para charango.`,
+          ids: [19, 18, 2, 34]
+        };
+      }
+
+      // Rock / Metal / Alternativo / Eléctrica
+      if (/rock|metal|punk|alternativo|electrica|solo/.test(q)) {
+        return {
+          html: `Para <strong>Rock, Metal y Alternativo</strong> necesitas pastillas con pegada y comodidad para solos:<br>• <strong>Ibanez GRG170DX</strong> (HSH versátil y mástil rápido).<br>• <strong>Gibson Les Paul Studio</strong> (sustain clásico y humbuckers).<br>• Cuerdas <strong>Ernie Ball 10-46</strong> (estándar) o <strong>9-42</strong> (más suaves).`,
+          ids: [8, 7, 26, 27]
+        };
+      }
+
+      // Baladas / Pop / Trova / Ukelele
+      if (/balada|pop|trova|romant|ukelele|acustica/.test(q)) {
+        return {
+          html: `Para <strong>Baladas, Pop y Trova</strong>, lo ideal es un sonido cálido y balanceado para acompañar tu voz:<br>• <strong>Yamaha F310</strong> (la más recomendada para empezar).<br>• <strong>Fender CD-60S</strong> (tapa sólida de abeto).<br>• <strong>Ukelele Kala KA-15S</strong> si buscas algo práctico y alegre.`,
+          ids: [1, 4, 13, 28]
+        };
+      }
+
+      // Jazz / Blues
+      if (/jazz|blues|bossa|fingerstyle/.test(q)) {
+        return {
+          html: `Para <strong>Jazz, Blues y Fingerstyle</strong> necesitas definición y calidez en cada nota:<br>• <strong>Takamine GD20</strong> (cedro sólido muy expresivo).<br>• <strong>Epiphone Hummingbird</strong> (electroacústica para escenario).<br>• <strong>Yamaha Pacifica 112V</strong> (versatilidad HSS con coil-split).`,
+          ids: [5, 9, 12]
+        };
+      }
+
+      // Cuerdas
+      if (/cuerda|nylon|bronce|calib|elixir|d'addario|daddario|aquila|savarez|ernie/.test(q)) {
+        return {
+          html: `Te explico rápido qué <strong>tipo de cuerda</strong> elegir:<br>
+            • <strong>Guitarra Clásica (Nylon):</strong> <em>D'Addario EJ45</em> (tensión normal, suave) · <em>EJ46</em> (tensión alta, más volumen) · <em>Savarez 500CR</em> (pro).<br>
+            • <strong>Acústica de Acero:</strong> <em>Elixir Nanoweb</em> (duran 3x más) · <em>EJ26 Phosphor Bronze</em> (cálida).<br>
+            • <strong>Eléctrica:</strong> <em>Ernie Ball 9-42</em> (solos suaves) o <em>10-46</em> (estándar).<br>
+            • <strong>Ukelele / Charango:</strong> <em>Aquila New Nylgut</em> y <em>D'Addario J93</em>.`,
+          ids: [23, 28, 26, 31]
+        };
+      }
+
+      // Sonido / Audio / Iglesia / Eventos / Parlantes / Micrófonos
+      if (/sonido|audio|iglesia|evento|parlante|micro|mezclador|consola|karaoke|podcast|estudio|monitor/.test(q)) {
+        return {
+          html: `Para <strong>eventos, iglesia, karaoke o home studio</strong>, esta es nuestra recomendación profesional:<br>
+            • <strong>En vivo / Iglesia:</strong> Parlante activo <strong>JBL 15"</strong> + <strong>Mezcladora 8 canales FX</strong> + <strong>Shure SM58</strong> o <strong>Set inalámbrico UHF</strong>.<br>
+            • <strong>Home Studio / Podcast:</strong> Monitor activo <strong>KRK 5"</strong> de respuesta plana.`,
+          ids: [38, 39, 40, 41, 42]
+        };
+      }
+
+      // Principiante / Primer instrumento
+      if (/principiante|empezar|primer|regalo|aprender|novato|basico|niño/.test(q)) {
+        return {
+          html: `¡Qué gran decisión empezar en la música! Para <strong>principiantes</strong> recomendamos instrumentos cómodos, de buena afinación y precio accesible:<br>
+            • <strong>Yamaha C40</strong> (cuerdas de nylon, no lastima los dedos).<br>
+            • <strong>Yamaha F310</strong> (cuerdas de acero, sonido brillante).<br>
+            • <strong>Ukelele Kala KA-15S</strong> o <strong>Charango de Estudio</strong>.`,
+          ids: [2, 1, 13, 19]
+        };
+      }
+
+      // Respuesta general guiada
+      return {
+        html: `Puedo ayudarte a elegir tu instrumento ideal en segundos. 😊 Dime por ejemplo:<br>
+          • <em>"Quiero tocar huayno"</em> o <em>"rock"</em><br>
+          • <em>"¿Qué cuerdas para guitarra necesito?"</em><br>
+          • <em>"Sonido para iglesia"</em><br>
+          • <em>"Tengo un presupuesto de S/ 700"</em>`,
+        ids: [],
+        chips: AI_CHIPS
+      };
+    }
+
+    function sendAiMessage(text) {
+      const clean = text.trim();
+      if (!clean) return;
+      aiAppendUser(clean);
+      aiInput.value = "";
+
+      const typing = document.createElement("div");
+      typing.className = "flex items-center gap-1.5 px-3.5 py-2.5 ai-msg-bot w-fit";
+      typing.innerHTML = `<span class="ai-dot"></span><span class="ai-dot"></span><span class="ai-dot"></span>`;
+      aiMessages.appendChild(typing);
+      aiMessages.scrollTop = aiMessages.scrollHeight;
+
+      setTimeout(() => {
+        typing.remove();
+        const res = aiReply(clean);
+        aiAppendBot(res.html, res.ids, res.chips || []);
+      }, 480);
+    }
+
+    function openAi() {
+      closeMenu();
+      aiPanel.classList.add("open");
+      if (!aiMessages.children.length) aiInit();
+      setTimeout(() => aiInput.focus(), 180);
+    }
+    function closeAi() { aiPanel.classList.remove("open"); }
+
+    $("#aiFab").addEventListener("click", () => aiPanel.classList.contains("open") ? closeAi() : openAi());
+    $("#headerAiBtn").addEventListener("click", openAi);
+    $("#mobAiBtn").addEventListener("click", openAi);
+    $("#aiCloseBtn").addEventListener("click", closeAi);
+    $("#aiResetBtn").addEventListener("click", aiInit);
+    $("#aiForm").addEventListener("submit", e => { e.preventDefault(); sendAiMessage(aiInput.value); });
+    aiMessages.addEventListener("click", e => {
+      const chip = e.target.closest("[data-ai-q]");
+      if (chip) sendAiMessage(chip.dataset.aiQ);
+    });
+  </script>
+</body>
+</html>
